@@ -5,6 +5,7 @@ Installation and Setup:
   - load data into the database
 
 Explain types of queries:
+  - CRUD
   - DDL
   - DML
   - DCL
