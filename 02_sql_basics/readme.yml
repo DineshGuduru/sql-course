@@ -1,0 +1,8 @@
+Installation and Setup:
+  - Install postgres using docker
+  - Install pgAdmin for running queries
+  - create a database
+  - load data into the database
+
+SELECT Query:
+  -
