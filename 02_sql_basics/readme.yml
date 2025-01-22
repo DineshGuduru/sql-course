@@ -5,4 +5,6 @@ Installation and Setup:
   - load data into the database
 
 SELECT Query:
-  -
+  - Select everything
+  - Select only specific columns
+  - Select only specific rows - with WHERE clause
