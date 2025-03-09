@@ -1,21 +1,25 @@
--- DDL (Data Definition Language) for the Customers table (without AUTO_INCREMENT)
+-- Drop table customers if already exists
 
-CREATE TABLE Customers (
-    CustomerID INT PRIMARY KEY,
-    FirstName VARCHAR(255) NOT NULL,
-    LastName VARCHAR(255) NOT NULL,
-    Email VARCHAR(255) UNIQUE,
-    Phone VARCHAR(20),
-    Address VARCHAR(255),
-    City VARCHAR(100),
-    State VARCHAR(50),
-    ZipCode VARCHAR(20),
-    Country VARCHAR(100) DEFAULT 'United States'
+DROP TABLE IF EXISTS customers;
+
+-- DDL (Data Definition Language) for the Customers table 
+
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    first_name VARCHAR(255) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE,
+    phone VARCHAR(20),
+    address VARCHAR(255),
+    city VARCHAR(100),
+    state VARCHAR(50),
+    zip_code VARCHAR(20),
+    country VARCHAR(100) DEFAULT 'United States'
 );
 
 -- INSERT statements (Data Manipulation Language) for the Customers table
 
-INSERT INTO Customers (CustomerID, FirstName, LastName, Email, Phone, Address, City, State, ZipCode, Country) VALUES
+INSERT INTO Customers (customer_id, first_name, last_name, email, phone, address, city, state, zip_code, country) VALUES
 (101, 'Aarav', 'Sharma', 'aarav.sharma@example.com', '91-9876543210', '101 MG Road', 'Bangalore', 'Karnataka', '560001', 'India'),
 (102, 'Diya', 'Patel', 'diya.patel@example.com', '91-9988776655', '202 Linking Road', 'Mumbai', 'Maharashtra', '400001', 'India'),
 (103, 'Aryan', 'Kumar', 'aryan.kumar@example.com', '91-9898989898', '303 Park Street', 'Kolkata', 'West Bengal', '700001', 'India'),
