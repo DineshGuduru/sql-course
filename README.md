@@ -8,8 +8,9 @@ Table of Contents:
 5. Drop Database and recreate bamazon database
 6. what is a database - link to another video <>
 7. What is a table - show data in excel / gsheets and compare with table
-8. create a simple table - products
-9. Load Data
+   https://docs.google.com/spreadsheets/d/1YV0sUKVuiemOAhE1Zhu478N4n0l7gTIvP4bxRIp2pTU/edit?gid=297851403#gid=297851403 
+9. create a simple table - products
+10. Load Data
     - insert into products values (), ();
     - insert into products(<col1>, <col2>, <col3>, <col4>) values (), ();
 11. Read Data:
