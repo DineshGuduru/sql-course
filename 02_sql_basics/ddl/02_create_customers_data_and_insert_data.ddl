@@ -14,7 +14,7 @@ CREATE TABLE customers (
     city VARCHAR(100),
     state VARCHAR(50),
     zip_code VARCHAR(20),
-    country VARCHAR(100) DEFAULT 'United States'
+    country VARCHAR(100)
 );
 
 -- INSERT statements (Data Manipulation Language) for the Customers table
