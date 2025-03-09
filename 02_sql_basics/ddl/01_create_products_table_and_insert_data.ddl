@@ -1,16 +1,21 @@
+-- Drop table if exists already
+
+DROP TABLE IF EXISTS products;
+
 -- Create products table (postgreSQL)
-CREATE TABLE Products (
-    ProductID INTEGER PRIMARY KEY,
-    ProductName VARCHAR(255),
-    Description VARCHAR(1000),
-    Price DECIMAL,
-    StockQuantity INTEGER,
+
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY,
+    product_name VARCHAR(255),
+    description VARCHAR(1000),
+    price DECIMAL,
+    stock_quantity INTEGER,
     created_at DATE,
-    Category VARCHAR(50) -- Added Category column
+    category VARCHAR(50) -- Added Category column
 );
 
 
-INSERT INTO Products (ProductID, ProductName, Description, Price, StockQuantity, created_at, Category) VALUES
+INSERT INTO products (product_id, product_name, description, price, stock_quantity, created_at, category) VALUES
 -- Laptops
 (1, 'Laptop X100', '15.6" Intel i7, 16GB RAM, 512GB SSD', 1200.00, 50, '2023-10-26', 'Laptops'),
 (2, 'Laptop Y200', '14" AMD Ryzen 5, 8GB RAM, 256GB SSD', 800.00, 75, '2023-10-27', 'Laptops'),
