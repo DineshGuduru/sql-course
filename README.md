@@ -75,7 +75,11 @@ Writing SQL is one of the important skill for data engineers, data analysts, dat
 
 Let's quickly recap what a database is. Essentially, a database is just a collection of data separated out into different tables and these tables are individual models of data. So you may have a customer table, you may have a products table, you may have an orders table, and all these tables will be linking to each other in order to create connections between the different data.
 
-Is it confusing? Let me open a spreadsheet to explain this better. This spreadsheet has multiple sheets. The first one is products. This is a pretty simple database. When you are ordering something in any e-commerce application, there will be products with product_name, category, stock availability, and many more details about a product. If you have worked with excel files or spreadsheets before, the spreadsheets or excel files will have multiple sheets, every sheet will have a tabular data - when I say tabular data, it means rows and columns. So A, B, C, D ... are all columns and the rows 1, 2, 3, 4 ..(or the individual entries) are called rows. Our database is exactly like this, it has a tabular data structure where 1 table means 1 sheet - products is one table, customers is another table ...... So there are total 1,2,3,4.. tables. If you look at the database here - This is how a database looks like, with database and tables - If you look at these records, they look exactly like the records we see in the spreadsheet.
+Is it confusing? Let me open a spreadsheet to explain this better. 
+
+[gsheet for understanding tables](https://docs.google.com/spreadsheets/d/1YV0sUKVuiemOAhE1Zhu478N4n0l7gTIvP4bxRIp2pTU/edit?gid=297851403#gid=297851403)
+
+This spreadsheet has multiple sheets. The first one is products. This is a pretty simple database. When you are ordering something in any e-commerce application, there will be products with product_name, category, stock availability, and many more details about a product. If you have worked with excel files or spreadsheets before, the spreadsheets or excel files will have multiple sheets, every sheet will have a tabular data - when I say tabular data, it means rows and columns. So A, B, C, D ... are all columns and the rows 1, 2, 3, 4 ..(or the individual entries) are called rows. Our database is exactly like this, it has a tabular data structure where 1 table means 1 sheet - products is one table, customers is another table ...... So there are total 1,2,3,4.. tables. If you look at the database here - This is how a database looks like, with database and tables - If you look at these records, they look exactly like the records we see in the spreadsheet.
 
 This database I am showing here is just for you to understand what a database is. Going forward in this video, we are going to create all of those tables in the database and load data into them.
 
@@ -128,16 +132,31 @@ And now this is something that you are almost never going to use because droppin
 
 ### 8. Create Database bamazon 
 
+Now create the actual database that we want which is going to be for a online e-commerce company - I will call it as bamazon 
+
+so create database put the name of our database which is going to be bamazon in here and if we run that and refresh down here you now see that we have a panda database and we can start adding tables to this database and start adding data into those tables 
+
+- now in order to run our sequel queries in the newly created database, right click on the database and create a new script against that new database
+
+you see that on the top here in pgadmin which tells us that we are now using that bamazon database so when we run commands such as creating tables or adding data it'll add it and create it on the bamazon database 
 
 ---
 
-### 9. What is a table - show data in excel / gsheets and compare with table
+### 10. creating table - products
 
-[https://docs.google.com/spreadsheets/d/1YV0sUKVuiemOAhE1Zhu478N4n0l7gTIvP4bxRIp2pTU/edit?gid=297851403#gid=297851403](https://docs.google.com/spreadsheets/d/1YV0sUKVuiemOAhE1Zhu478N4n0l7gTIvP4bxRIp2pTU/edit?gid=297851403#gid=297851403)
+```sql
 
----
+CREATE TABLE products (
+    product_id INTEGER,
+    product_name VARCHAR(255),
+    description VARCHAR(1000),
+    price DECIMAL,
+    stock_quantity INTEGER,
+    created_at DATE,
+    category VARCHAR(50)
+);
 
-### 10. create a simple table - products
+```
 
 ---
 
@@ -231,33 +250,41 @@ alter table products alter column price type int;
 ### 20. Primary Key Constraint
 ```sql
 
-create table products
-(
-    id int primary key,
-    name varchar(50),
-    price float,
-    release_date date
-);
-
-create table products
-(
-    id int,
-    name varchar(50),
-    price float,
-    release_date date,
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY,
+    product_name VARCHAR(255),
+    description VARCHAR(1000),
+    price DECIMAL,
+    stock_quantity INTEGER,
+    created_at DATE,
+    category VARCHAR(50),
     constraint pk_prd primary key(id)
 );
 
-create table products
-(
-    id int,
-    name varchar(50),
-    price float,
-    release_date date,
-    constraint pk_prd primary key(id,name)
-    /* allows to create a primary key with multiple columns
-     (also referred to as composite primary key) */
+CREATE TABLE products (
+    product_id INTEGER,
+    product_name VARCHAR(255),
+    description VARCHAR(1000),
+    price DECIMAL,
+    stock_quantity INTEGER,
+    created_at DATE,
+    category VARCHAR(50),
+    CONSTRAINT products_pk PRIMARY KEY(id)
 );
+
+--create a composite primary key - primary key with multiple columns
+
+CREATE TABLE products (
+    product_id INTEGER,
+    product_name VARCHAR(255),
+    description VARCHAR(1000),
+    price DECIMAL,
+    stock_quantity INTEGER,
+    created_at DATE,
+    category VARCHAR(50),
+    CONSTRAINT products_pk PRIMARY KEY(id,name)
+);
+
 ```
 ### 22. Load data with constraints & Identity column
 ```sql
