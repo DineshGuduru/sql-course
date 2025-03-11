@@ -1,27 +1,37 @@
-## sql-course
+## SQL Course
 
-Table of Contents:
+**Table of Contents:**
 
 1.  [Introduction and Course Overview](#1-introduction-and-course-overview)
 2.  [What is SQL](#2-what-is-sql)
-3.  [What is a Database](#3-what-is-a-database)
-4.  [Install postgres and pgAdmin](#4-install-postgres-and-pgadmin)
-5.  [Types of SQL Commands](#5-types-of-sql-commands)
-6.  [Create a new test Database](#6-create-a-new-test-database)
-7.  [Drop Database and recreate bamazon database](#7-drop-database-and-recreate-bamazon-database)
-8.  [what is a database - link to another video](#8-what-is-a-database---link-to-another-video-)
-9.  [What is a table - show data in excel / gsheets and compare with table](#9-what-is-a-table---show-data-in-excel--gsheets-and-compare-with-table)
-10.  [create a simple table - products](#10-create-a-simple-table---products)
+3.  [Why SQL?](#3-why-sql)
+4.  [What is a Database](#4-what-is-a-database)
+5.  [Install Postgres and pgAdmin](#5-install-postgres-and-pgadmin)
+6.  [Types of SQL Commands](#6-types-of-sql-commands)
+7.  [Create a new test Database](#7-create-a-new-test-database)
+8.  [Drop Database](#8-drop-database)
+9.  [Create Database bamazon](#9-create-database-bamazon)
+10. [Creating Table - Products](#10-creating-table---products)
 11. [Load Data](#11-load-data)
-12. [Read Data](#12-read-data)
-13. [Modify Data](#13-modify-data)
-14. [Remove Data](#14-remove-data)
-15. [Create a Backup Table](#15-create-a-backup-table)
-16. [Remove Table](#16-remove-table)
-17. [Modify Table](#18-modify-table)
-18. [Primary Key Constraint](#20-primary-key-constraint)
-19. [Load data with constraints & Identity column](#22-load-data-with-constraints--identity-column)
-20. [Create Orders Dataset](#24-create-orders-dataset)
+12. [Add Column to Table](#12-add-column-to-table)
+13. [Read Data](#13-read-data)
+14. [Where Clause](#14-where-clause)
+15. [LIMIT](#15-limit)
+16. [Order By Clause](#16-order-by-clause)
+17. [Aggregate Functions](#17-aggregate-functions)
+18. [Group By Clause](#18-group-by-clause)
+19. [Having](#19-having)
+20. [Modify Data](#20-modify-data)
+21. [Modify Table](#21-modify-table)
+22. [Remove Data](#22-remove-data)
+23. [Remove / Drop Table](#23-remove--drop-table)
+24. [Primary Key Constraint](#24-primary-key-constraint)
+25. [Load Data with Constraints & Identity Column](#25-load-data-with-constraints--identity-column)
+26. [Create Orders Dataset](#26-create-orders-dataset)
+27. [JOINS IN SQL](#27-joins-in-sql)
+28. [UNION IN SQL](#28-union-in-sql)
+29. [SUB QUERIES](#29-sub-queries)
+30. [VIEWS](#30-views)
 
 ---
 
@@ -64,7 +74,7 @@ And pretty much any relational database management system will use SQL as the ba
 
 ---
 
-### 3. Why SQL ?
+### 3. Why SQL?
 
 Among numerous programming languages available like python, java, scala ruby, go, rust - SQL is one of the programming languages that is used to interact with relational databases 
 
@@ -90,7 +100,7 @@ I have created another video talking more about databases and the link to the vi
 
 ---
 
-### 5. Install postgres and pgAdmin
+### 5. Install Postgres and pgAdmin
 
 I will be using the Postgres database throughout this course and pgAdmin for writing and editing my SQL queries. If you already have Postgres and pgAdmin, you may skip this section of the video and go to the next section. If you don't have Postgres and pgAdmin - #ToDo: Explain the process 
 
@@ -110,8 +120,7 @@ DML - Data Manipulation Language
   
 DQL - Data Query Language
 * DQL commands are used to retrieve data from the database. The most common DQL command is `SELECT`.
-  
-DCL - Data Control Language
+ DCL - Data Control Language
 * DCL commands are used to control access to the database. They grant or revoke permissions to users
 * Commands like `GRANT.., REVOKE...` will come under DCL commands
   
@@ -123,7 +132,7 @@ Each of these types plays a vital role in managing and manipulating your databas
 
 ---
 
-### 6. Create a new test Database
+### 7. Create a new test Database
 
 We need to create a database first before creating tables and loading data, because we don't actually have any databases in our server that we've created yet 
 
@@ -146,7 +155,7 @@ and that's exactly what we want since we created database to use that database f
 
 ---
 
-### 7. Drop Database
+### 8. Drop Database
 
 but since we're not creating a database called test we actually want our database to be about something else let's remove this database
 
@@ -158,7 +167,7 @@ And now this is something that you are almost never going to use because droppin
 
 ---
 
-### 8. Create Database bamazon 
+### 9. Create Database bamazon 
 
 Now create the actual database that we want which is going to be for a online e-commerce company - I will call it as bamazon 
 
@@ -220,7 +229,7 @@ So finally we have created the table called products
 
 ---
 
-### 11. Add column to table
+### 12. Add column to table
 
 Let's say we want to add another column to our table the we forgot to add it in the beginning and we don't want to go back and change this create table because we already have data in there and if we recreate the table we're going to lose that data 
 
@@ -245,7 +254,7 @@ ALTER TABLE products ADD COLUMN category VARCHAR(50);
 
 ---
 
-### 12. Read Data:
+### 13. Read Data:
 
 Now that we have creates table and loaded some data into it, Let's see how we read data from the table and various ways to read the data from the table
 
@@ -265,36 +274,36 @@ The first one is reading all the rows and all columns from the table
 
 ---
 
-### 13. Where Clause
+### 14. Where Clause
 
 
 ---
 
-### 14. LIMIT
+### 15. LIMIT
 
 
 ---
 
-### 15. Order By Clause
+### 16. Order By Clause
 
 
 ---
 
-### 16. Aggregate Functions
+### 17. Aggregate Functions
 
 
 ---
 
-### 17. Group By Clause
+### 18. Group By Clause
 
 
 ---
 
-### 18. Having
+### 19. Having
 
 ---
 
-### 13. Modify Data
+### 20. Modify Data
 
 Now let's look at how to modify data in a table 
 
@@ -316,7 +325,7 @@ where name like 'iPhone%'; -- this would update any name with "iPhone"
 ```
 ---
 
-### 18. Modify Table
+### 21. Modify Table
 ```sql
 
 alter table products rename to products_temp;
@@ -331,7 +340,7 @@ alter table products alter column price type int;
 
 ---
 
-### 14. Remove Data
+### 22. Remove Data
 
 ```sql
 -- remove products costing over 1000
@@ -350,7 +359,7 @@ truncate table products; -- this is a DDL command
 
 ---
 
-### 15. Remove / Drop Table
+### 23. Remove / Drop Table
 ```sql
 
 drop table products;
@@ -360,7 +369,7 @@ drop table if exists products;
 
 ---
 
-### 20. Primary Key Constraint
+### 24. Primary Key Constraint
 ```sql
 
 CREATE TABLE products (
@@ -402,7 +411,7 @@ CREATE TABLE products (
 
 ---
 
-### 22. Load data with constraints & Identity column
+### 25. Load data with constraints & Identity column
 ```sql
 
 insert into products (id,name,price,release_date)
@@ -434,26 +443,26 @@ values(default,'Macbook Pro',2000,to_date('10-02-2021','dd-mm-yyyy'));
 insert into products (id,name,price,release_date)
 values(default,'AirPods',400,to_date('15-04-2022','dd-mm-yyyy'));
 ```
-### 24. Create Orders Dataset
+### 26. Create Orders Dataset
 
 # Add the content for the Orders Dataset here.
 
-### 25. JOINS IN SQL
+### 27. JOINS IN SQL
 
 ---
 
-### 26. UNION IN SQL
+### 27. UNION IN SQL
 
 -- UNION vs UNION ALL
 
 
 ---
 
-### 27. SUB QUERIES
+### 29. SUB QUERIES
 
 
 ---
 
-### 28. VIEWS
+### 30. VIEWS
 
 ---
