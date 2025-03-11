@@ -97,7 +97,7 @@ I will be using the Postgres database throughout this course and pgAdmin for wri
 
 ### 6. Create a new test Database
 
-We need to create a database first before creating tables and loading data, because we don't actually have any databases in our sequel server that we've created yet 
+We need to create a database first before creating tables and loading data, because we don't actually have any databases in our server that we've created yet 
 
 To begin with, let's create a database called test, for that you need to write `CREATE DATABASE` command and the command would be `CREATE DATABASE` followed by the name of the database, which is `test` in this case.
 
@@ -162,15 +162,13 @@ CREATE TABLE products (
 
 So now if we put our cursor inside of this command click to execute it and refresh our schema over here on the left you'll see that we now have a little drop down by our tables and we have the products table and inside of that table we have our product_name column which is a type of TEXT 
 
-While TEXT offers unlimited length for product names, for situations where we anticipate a maximum length, we'll use VARCHAR with a specified length limit like VARCHAR(n). Basically VARCHAR will also allows us to store data in text format - We will discuss all of that later
+While TEXT offers unlimited length for product names, for situations where we anticipate a maximum length, we'll use VARCHAR with a specified length limit like VARCHAR(n). Basically VARCHAR will also allows us to store data in text format, but the maximum length of the text will be the number specified inside VARCHAR keyword, for example VARCHAR(25) will store TEXT of max length 25
+
+Now let's drop this table products with single column and create a full table with same name products with all required columns. For products table, we need product_id, product_name, description, price of the product and stock_quantity. multiple columns can be provided using comma(,) in the query
 
 ```sql
-CREATE TABLE products (
-    product_name VARCHAR(255)
-)
-```
 
-```sql
+DROP TABLE products;
 
 CREATE TABLE products (
     product_id INTEGER,
@@ -182,6 +180,8 @@ CREATE TABLE products (
 );
 
 ```
+
+So finally we have created the table called products
 
 ---
 
@@ -196,6 +196,21 @@ CREATE TABLE products (
 
 Let's say we want to add another column to our table the we forgot to add it in the beginning and we don't want to go back and change this create table because we already have data in there and if we recreate the table we're going to lose that data 
 
+so we have a command called alter table which will allow us to change properties of our table after we create it 
+
+so we just type an alter table and then the name of the table that we want to alter from in our example it's going to be the proucts table and then we tell it what we want to do 
+
+so we're going to tell it we want to add and we want to add a column so we're gonna put the column name here we're just gonna call it category and then we say what type we want that column to be and in our case we're going to use a varchar and we'll just say 255 is the maximum length that our string will be 
+
+so this will create a TEXT column with a max length of 255 that is going to be named category and then we'll end that with a semicolon 
+
+and you'll notice that I've created a line break in here I added this on to another line and sequel actually doesn't care about line breaks in the statement it just reads it until it sees this semicolon 
+
+so I could put as many line breaks in here as I wanted to and it would still work just fine even if I had it on multiple lines or all on one line 
+
+so now if we run that refresh our schema you'll see that we now have that category added to our columns of our products table
+
+
 ```sql
 ALTER TABLE products ADD COLUMN category VARCHAR(50);
 ```
@@ -203,6 +218,10 @@ ALTER TABLE products ADD COLUMN category VARCHAR(50);
 ---
 
 ### 12. Read Data:
+
+Now that we have creates table and loaded some data into it, Let's see how we read data from the table and various ways to read the data from the table
+
+The first one is reading all the rows and all columns from the table
 
 * `select * from products;` --(fetch all columns and all rows from table)
 * `select name from products;` --(fetch only selected columns)
@@ -216,7 +235,11 @@ ALTER TABLE products ADD COLUMN category VARCHAR(50);
 * `select avg(price) from products;` --(get the average and total price of all products)
 * `select avg(price) as avg_price,` sum(price) as total_sum from products; --(get the average and total price of all products)
 
+* ---
+
 ### 13. Modify Data
+
+Now let's look at how to modify data in a table 
 
 * change price of iPhone 15 Pro Max to 10000
 * change the price of iPhone to 1000
@@ -234,6 +257,23 @@ update products
 set price = 1000
 where name like 'iPhone%'; -- this would update any name with "iPhone"
 ```
+---
+
+### 18. Modify Table
+```sql
+
+alter table products rename to products_temp;
+
+alter table products_temp rename to products;
+
+alter table products rename column product_name to name;
+
+-- modify the data type of price to integer
+alter table products alter column price type int;
+```
+
+---
+
 ### 14. Remove Data
 
 ```sql
@@ -251,37 +291,18 @@ delete from products;
 truncate table products; -- this is a DDL command
 ```
 
-### 15. Create a Backup Table
-```
+---
 
--- create a backup table of products with same structure and data
-create table products_bkp
-as
-select * from products;
-
--- create a empty backup table with only the structure from products table
-create table products_bkp
-as
-select * from products
-where 1=2;
-```
-### 16. Remove Table
+### 15. Remove / Drop Table
 ```sql
 
 drop table products;
 
 drop table if exists products;
 ```
-### 18. Modify Table
-```sql
 
-alter table products_bkp rename to products;
+---
 
-alter table products rename column name to product_name;
-
--- modify the data type of price to integer
-alter table products alter column price type int;
-```
 ### 20. Primary Key Constraint
 ```sql
 
@@ -321,6 +342,24 @@ CREATE TABLE products (
 );
 
 ```
+
+---
+
+### 15. Create a Backup Table
+```
+
+-- create a backup table of products with same structure and data
+create table products_bkp
+as
+select * from products;
+
+-- create a empty backup table with only the structure from products table
+create table products_bkp
+as
+select * from products
+where 1=2;
+```
+
 ### 22. Load data with constraints & Identity column
 ```sql
 
