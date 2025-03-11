@@ -144,6 +144,24 @@ you see that on the top here in pgadmin which tells us that we are now using tha
 
 ### 10. creating table - products
 
+Now we can work on creating our first table, this is going to be done in a very similar fashion to how create database was done but instead of using database we're just going to use create table and then the name of the table that we want to create 
+
+As I mentioned earlier tables have columns inside of them that represent the different properties of the object that it's representing so when we create our table we need to tell it what columns we want to create with so we create parentheses and inside of these parentheses we're going to put the different columns that we want for our table
+
+Let us create a table named products and I will add a column called product_name and then we need to give that column a type because our database needs to know what type of data it's storing 
+
+For example is it going to be a text or an integer or a date or a floating-point number, we need to tell our database what type of data that holds. so in our case we'll be storing a text value let's just use text and again since this is a keyword I like to keep it all uppercase in order to distinguish it from my column names and table names 
+
+and we don't need to end any of this with a semicolon because all of this three lines right here is a single sequel command so we just want to put the semicolon at the end of that command and this inside of here is not actually in command so we don't want to end it with a semicolon
+
+```sql
+CREATE TABLE products (
+    product_name TEXT
+)
+```
+
+While TEXT offers unlimited length for product names, for situations where we anticipate a maximum length, we'll use VARCHAR with a specified length limit like VARCHAR(n) 
+
 ```sql
 
 CREATE TABLE products (
