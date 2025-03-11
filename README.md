@@ -34,7 +34,7 @@ In this video, I am going to teach you everything you need to know to get starte
 
 I am going to assume that you are completely new to SQL other than knowing it’s a computer language that’s used to query data that’s present in a database.
 
-This video is going to cover everything that you need to know about SQL in order to do about 95% of the stuff that you'll ever need to do with SQL.
+This video is going to cover everything that you need to know about SQL in order to do about 90% of the stuff that you'll ever need to do with SQL.
 
 It's going to be a long video because I have quite a bit to cover. I'm going to start by talking about what SQL is and why it's important for you. Then, for the majority of this video, I'm going to go over everything that you need to know about SQL - all of the syntax, all of the language, and everything that you're going to use when you're using SQL in your day-to-day life.
 
@@ -59,39 +59,75 @@ It's used to perform CRUD operations. CRUD stands for creating, reading, updatin
 * U - Update
 * D - Delete
 
-And pretty much any relational database management system will use SQL as the baseline for how it accesses its data for creating, reading, updating, and deleting. So essentially when you learn SQL, you're able to interact with pretty much any relational database management system using your SQL knowledge.
+And pretty much any relational database management system will use SQL as the baseline for how it accesses its data for performing CRUD operations. So essentially when you learn SQL, you're able to interact with pretty much any relational database management system using your SQL knowledge.
 
 ---
 
-### 3. What is a Database
+### 3. Why SQL ?
+
+Among numerous programming languages available like python, java, scala ruby, go, rust - SQL is one of the programming languages that is used to interact with relational databases 
+
+Writing SQL is one of the important skill for data engineers, data analysts, data scientists and software engineers as they will be interacting with databases for various usecases.
+
+---
+
+### 4. What is a Database
 
 Let's quickly recap what a database is. Essentially, a database is just a collection of data separated out into different tables and these tables are individual models of data. So you may have a customer table, you may have a products table, you may have an orders table, and all these tables will be linking to each other in order to create connections between the different data.
 
-Is it confusing? Let me open a spreadsheet to explain this better. This spreadsheet has multiple sheets. The first one is products. This is a pretty simple database. When you are ordering something in any e-commerce application, there will be products with product\_name, category, stock availability, and many more details about a product. If you have worked with excel files or spreadsheets before, the spreadsheets or excel files will have multiple sheets, every sheet will have a tabular data - when I say tabular data, it means rows and columns. So A, B, C, D ... are all columns and the rows 1, 2, 3, 4 ..(or the individual entries) are called rows. Our database is exactly like this, it has a tabular data structure where 1 table means 1 sheet - products is one table, customers is another table ...... So there are total 1,2,3,4.. tables. If you look at the database here - This is how a database looks like, with database and tables - If you look at these records, they look exactly like the records we see in the spreadsheet.
+Is it confusing? Let me open a spreadsheet to explain this better. This spreadsheet has multiple sheets. The first one is products. This is a pretty simple database. When you are ordering something in any e-commerce application, there will be products with product_name, category, stock availability, and many more details about a product. If you have worked with excel files or spreadsheets before, the spreadsheets or excel files will have multiple sheets, every sheet will have a tabular data - when I say tabular data, it means rows and columns. So A, B, C, D ... are all columns and the rows 1, 2, 3, 4 ..(or the individual entries) are called rows. Our database is exactly like this, it has a tabular data structure where 1 table means 1 sheet - products is one table, customers is another table ...... So there are total 1,2,3,4.. tables. If you look at the database here - This is how a database looks like, with database and tables - If you look at these records, they look exactly like the records we see in the spreadsheet.
 
 This database I am showing here is just for you to understand what a database is. Going forward in this video, we are going to create all of those tables in the database and load data into them.
 
 Let's look at this spreadsheet or excel sheet - we have multiple tabs in this sheet, the entire sheet can be considered as a database and a single tab is considered as a table in a database.
 
-If you want to understand databases completely, I have attached the link to the video in the description.
+I have created another video talking more about databases and the link to the video in the description.
 
 ---
 
 ### 5. Install postgres and pgAdmin
 
-I will be using the Postgres database throughout this course and pgAdmin for writing and editing my SQL queries. If you already have Postgres and pgAdmin, you may skip this section of the video and go to the next section. If you don't have Postgres and pgAdmin - # Explain the process #ToDo: Create a separate video that can be attached to this video as well
+I will be using the Postgres database throughout this course and pgAdmin for writing and editing my SQL queries. If you already have Postgres and pgAdmin, you may skip this section of the video and go to the next section. If you don't have Postgres and pgAdmin - #ToDo: Explain the process 
 
 ---
 
 ### 6. Create a new test Database
 
+We need to create a database first before creating tables and loading data, because we don't actually have any databases in our sequel server that we've created yet 
+
+To begin with, let's create a database called test, for that you need to write `CREATE DATABASE` command and the command would be `CREATE DATABASE` followed by the name of the database, which is `test` in this case.
+
+`CREATE DATABASE test;`
+
+And then inside pgadmin there are two different ways that you can run a command 
+
+There's this run icon on the top here that just executes absolutely everything inside of this file 
+over here or it'll execute whatever you highlight so if you want to just execute a few commands you can highlight them and then click this run  in order to execute them 
+
+or there's the second option which is this run with the number 1 and then I'll just execute whatever statement your cursor is inside of
+
+so if we just click on this icon right here we'll create a database called test and you can notice the output here stating that the database test is created, you may now refresh your databases and see the new database that is already created. if we open that up you see that we have an empty test database with no tables or anything else inside of it 
+
+For running any queries in this database, you need to open a worksheet or an editor for this database and write queries
+
+and that's exactly what we want since we created database to use that database for storing our database obkects or tables
+
 ---
 
-### 7. Drop Database and recreate bamazon database
+### 7. Drop Database
+
+but since we're not creating a database called test we actually want our database to be about something else let's remove this database
+
+To do that we're going to use the drop database command and then we just put the name of the database
+
+If we run that statement you see that over here on the left our test database has been removed and if you refresh it you see it won't pop back up and that's because we've dropped that database all of the tables inside of it and all of the data inside of it 
+
+And now this is something that you are almost never going to use because dropping a database deletes all of the data inside of that database and once you have your data in your database you almost never want to completely destroy it so this is a command that you'll almost never use but it's good to know that it exists in case you accidentally create a database that you don't actually want.
 
 ---
 
-### 8. what is a database - link to another video <>
+### 8. Create Database bamazon 
+
 
 ---
 
