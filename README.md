@@ -152,7 +152,7 @@ Let us create a table named products and I will add a column called product_name
 
 For example is it going to be a text or an integer or a date or a floating-point number, we need to tell our database what type of data that holds. so in our case we'll be storing a text value let's just use text and again since this is a keyword I like to keep it all uppercase in order to distinguish it from my column names and table names 
 
-and we don't need to end any of this with a semicolon because all of this three lines right here is a single sequel command so we just want to put the semicolon at the end of that command and this inside of here is not actually in command so we don't want to end it with a semicolon
+and we don't need to end any of this with a semicolon because all of this three lines right here is a single sequel command so we just want to put the semicolon at the end of that command and this inside of here is not actually the end so we don't want to end it with a semicolon
 
 ```sql
 CREATE TABLE products (
@@ -160,7 +160,15 @@ CREATE TABLE products (
 )
 ```
 
-While TEXT offers unlimited length for product names, for situations where we anticipate a maximum length, we'll use VARCHAR with a specified length limit like VARCHAR(n) 
+So now if we put our cursor inside of this command click to execute it and refresh our schema over here on the left you'll see that we now have a little drop down by our tables and we have the products table and inside of that table we have our product_name column which is a type of TEXT 
+
+While TEXT offers unlimited length for product names, for situations where we anticipate a maximum length, we'll use VARCHAR with a specified length limit like VARCHAR(n). Basically VARCHAR will also allows us to store data in text format - We will discuss all of that later
+
+```sql
+CREATE TABLE products (
+    product_name VARCHAR(255)
+)
+```
 
 ```sql
 
@@ -170,8 +178,7 @@ CREATE TABLE products (
     description VARCHAR(1000),
     price DECIMAL,
     stock_quantity INTEGER,
-    created_at DATE,
-    category VARCHAR(50)
+    created_at DATE
 );
 
 ```
@@ -182,6 +189,16 @@ CREATE TABLE products (
 
 * `insert into products values (), ();`
 * `insert into products(<col1>, <col2>, <col3>, <col4>) values (), ();`
+
+---
+
+### 11. Add column to table
+
+Let's say we want to add another column to our table the we forgot to add it in the beginning and we don't want to go back and change this create table because we already have data in there and if we recreate the table we're going to lose that data 
+
+```sql
+ALTER TABLE products ADD COLUMN category VARCHAR(50);
+```
 
 ---
 
