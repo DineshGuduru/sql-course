@@ -5,22 +5,23 @@ Table of Contents:
 1.  [Introduction and Course Overview](#1-introduction-and-course-overview)
 2.  [What is SQL](#2-what-is-sql)
 3.  [What is a Database](#3-what-is-a-database)
-4.  [Install postgres and pgAdmin](#5-install-postgres-and-pgadmin)
-5.  [Create a new test Database](#6-create-a-new-test-database)
-6.  [Drop Database and recreate bamazon database](#7-drop-database-and-recreate-bamazon-database)
-7.  [what is a database - link to another video](#8-what-is-a-database---link-to-another-video-)
-8.  [What is a table - show data in excel / gsheets and compare with table](#9-what-is-a-table---show-data-in-excel--gsheets-and-compare-with-table)
-9.  [create a simple table - products](#10-create-a-simple-table---products)
-10. [Load Data](#11-load-data)
-11. [Read Data](#12-read-data)
-12. [Modify Data](#13-modify-data)
-13. [Remove Data](#14-remove-data)
-14. [Create a Backup Table](#15-create-a-backup-table)
-15. [Remove Table](#16-remove-table)
-16. [Modify Table](#18-modify-table)
-17. [Primary Key Constraint](#20-primary-key-constraint)
-18. [Load data with constraints & Identity column](#22-load-data-with-constraints--identity-column)
-19. [Create Orders Dataset](#24-create-orders-dataset)
+4.  [Install postgres and pgAdmin](#4-install-postgres-and-pgadmin)
+5.  [Types of SQL Commands](#5-types-of-sql-commands)
+6.  [Create a new test Database](#6-create-a-new-test-database)
+7.  [Drop Database and recreate bamazon database](#7-drop-database-and-recreate-bamazon-database)
+8.  [what is a database - link to another video](#8-what-is-a-database---link-to-another-video-)
+9.  [What is a table - show data in excel / gsheets and compare with table](#9-what-is-a-table---show-data-in-excel--gsheets-and-compare-with-table)
+10.  [create a simple table - products](#10-create-a-simple-table---products)
+11. [Load Data](#11-load-data)
+12. [Read Data](#12-read-data)
+13. [Modify Data](#13-modify-data)
+14. [Remove Data](#14-remove-data)
+15. [Create a Backup Table](#15-create-a-backup-table)
+16. [Remove Table](#16-remove-table)
+17. [Modify Table](#18-modify-table)
+18. [Primary Key Constraint](#20-primary-key-constraint)
+19. [Load data with constraints & Identity column](#22-load-data-with-constraints--identity-column)
+20. [Create Orders Dataset](#24-create-orders-dataset)
 
 ---
 
@@ -92,6 +93,33 @@ I have created another video talking more about databases and the link to the vi
 ### 5. Install postgres and pgAdmin
 
 I will be using the Postgres database throughout this course and pgAdmin for writing and editing my SQL queries. If you already have Postgres and pgAdmin, you may skip this section of the video and go to the next section. If you don't have Postgres and pgAdmin - #ToDo: Explain the process 
+
+---
+
+### 6. Types of SQL Commands
+
+Let's first discuss about the types of SQL commands, all the SQL commands we write, There wouldbe 100's and 1000's of queries we write and all of them are broadly classified into the 5 categories. I will explain this in theory and we will be exploring all the queries in detail and practice as we progress through the course
+
+DDL - Data Definition Language
+* DDL commands are all about defining the structure of your database. They're used to create, modify, or delete database objects like tables, indexes, and views.
+* Commands like `CREATE TABLE.., ALTER TABLE..., DROP TABLE...` will come under DDL
+  
+DML - Data Manipulation Language
+* DML commands are used to manipulate the data within your database tables. This includes inserting, updating, and deleting records
+* Commands like `INSERT INTO..., UPDATE..., DELETE...` will come under DML
+  
+DQL - Data Query Language
+* DQL commands are used to retrieve data from the database. The most common DQL command is `SELECT`.
+  
+DCL - Data Control Language
+* DCL commands are used to control access to the database. They grant or revoke permissions to users
+* Commands like `GRANT.., REVOKE...` will come under DCL commands
+  
+TCL - Transaction Control Language
+* TCL commands are used to manage transactions within the database. Transactions are a sequence of operations that are treated as a single unit
+* `BEGIN TRANSACTION, COMMIT and ROLLBACK` are TCL commands
+
+Each of these types plays a vital role in managing and manipulating your database. We'll explore these in more detail as we progress through the course.
 
 ---
 
@@ -235,7 +263,36 @@ The first one is reading all the rows and all columns from the table
 * `select avg(price) from products;` --(get the average and total price of all products)
 * `select avg(price) as avg_price,` sum(price) as total_sum from products; --(get the average and total price of all products)
 
-* ---
+---
+
+### 13. Where Clause
+
+
+---
+
+### 14. LIMIT
+
+
+---
+
+### 15. Order By Clause
+
+
+---
+
+### 16. Aggregate Functions
+
+
+---
+
+### 17. Group By Clause
+
+
+---
+
+### 18. Having
+
+---
 
 ### 13. Modify Data
 
@@ -345,21 +402,6 @@ CREATE TABLE products (
 
 ---
 
-### 15. Create a Backup Table
-```
-
--- create a backup table of products with same structure and data
-create table products_bkp
-as
-select * from products;
-
--- create a empty backup table with only the structure from products table
-create table products_bkp
-as
-select * from products
-where 1=2;
-```
-
 ### 22. Load data with constraints & Identity column
 ```sql
 
@@ -395,3 +437,23 @@ values(default,'AirPods',400,to_date('15-04-2022','dd-mm-yyyy'));
 ### 24. Create Orders Dataset
 
 # Add the content for the Orders Dataset here.
+
+### 25. JOINS IN SQL
+
+---
+
+### 26. UNION IN SQL
+
+-- UNION vs UNION ALL
+
+
+---
+
+### 27. SUB QUERIES
+
+
+---
+
+### 28. VIEWS
+
+---
