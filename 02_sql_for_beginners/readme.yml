@@ -15,12 +15,12 @@
 11. [Load Data](#11-load-data)
 12. [Add Column to Table](#12-add-column-to-table)
 13. [Read Data](#13-read-data)
-14. [Where Clause](#14-where-clause)
-15. [LIMIT](#15-limit)
-16. [Order By Clause](#16-order-by-clause)
-17. [Aggregate Functions](#17-aggregate-functions)
-18. [Group By Clause](#18-group-by-clause)
-19. [Having](#19-having)
+14. [LIMIT](#14-limit)
+15. [Order By Clause](#15-order-by-clause)
+16. [Aggregate Functions](#16-aggregate-functions)
+17. [Group By Clause](#17-group-by-clause)
+18. [Having](#18-having)
+19. [SQL Order of Execution](#19-SQL-Order-of-Execution)
 20. [Modify Data](#20-modify-data)
 21. [Modify Table](#21-modify-table)
 22. [Remove Data](#22-remove-data)
@@ -260,6 +260,10 @@ Now that we have creates table and loaded some data into it, Let's see how we re
 
 The first one is reading all the rows and all columns from the table
 
+The query is going to be `select * from products;`
+
+In SQL, * stands for all
+
 * `select * from products;` --(fetch all columns and all rows from table)
 * `select name from products;` --(fetch only selected columns)
 * `select * from products where price > 4000;` --(selected rows and all columns)
@@ -268,47 +272,171 @@ The first one is reading all the rows and all columns from the table
 * `select p.name as product_name from products p;` --(give alias to table)
 * `select name from products where to_char(release_date, 'yyyy') = '2023';` --(fetch name of products released in 2023)
 * `select name from products where extract(year from release_date) = '2023';`
+
+---
+
+### 14. LIMIT
+
+When working with large datasets, you often don't need to see every single row. You might want to preview a few records, sample the data. That's where the LIMIT clause comes in.
+
+The LIMIT clause allows you to restrict the number of rows returned by a SELECT statement. It's incredibly useful for performance and usability.
+
+Let's say we have thousands of products, but we just want to see the first few to get an idea of what's in the table. We can use the LIMIT clause to do this.
+
+So, after our SELECT statement, we can add LIMIT followed by a number. This number tells SQL how many rows we want to retrieve.
+
+* `SELECT * FROM products LIMIT 5;` -- Returns the first 5 rows from the products table.
+* `SELECT name, price FROM products LIMIT 10;` -- Returns the names and prices of the first 10 products.
+
+---
+
+### 15. Order By Clause
+
+Now, let's talk about how to sort the data that we retrieve. 
+Often, you'll want to present your query results in a specific order. The ORDER BY clause allows you to sort the rows returned by a SELECT statement based on one or more columns.
+
+ For example, if we want to see our products sorted by price, we can use ORDER BY price.
+
+ * `SELECT * FROM products ORDER BY price;`  --sorted by the price, from the lowest to the highest.
+
+ By default, ORDER BY sorts in ascending order, meaning from smallest to largest or A to Z. But what if we want to sort in the opposite direction? We can use the DESC keyword, which stands for descending.
+ 
+ * `SELECT * FROM products ORDER BY price DESC;`  --products sorted from the highest price to the lowest.
+ 
+---
+
+### 16. Aggregate Functions
+
+Now, let's talk about aggregate functions. These are incredibly useful for summarizing data and getting quick insights from your tables.
+Imagine you want to know how many products you have in your inventory, or what the average price of your products is. That's where aggregate functions come in.
+The most common aggregate functions are:
+
+COUNT(): This function counts the number of rows. If you use COUNT(*), it counts all rows. If you use COUNT(column_name), it counts the number of non-null values in that column.
+SUM(): This function adds up all the numeric values in a column.
+AVG(): This function calculates the average of the numeric values in a column.
+MIN(): This function finds the smallest value in a column.
+MAX(): This function finds the largest value in a column.
+
+Let's look at some examples. If we want to know the total number of products, we can use `SELECT COUNT(*) FROM products;`. This will give us a single number representing the total count.
 * `select count(*) from products;` --(get total no of products)
+
+To find the average price, we can use `SELECT AVG(price) FROM products;`. This will calculate the average price of all the products in our table.
 * `select avg(price) from products;` --(get the average and total price of all products)
-* `select avg(price) as avg_price,` sum(price) as total_sum from products; --(get the average and total price of all products)
+
+We can also combine multiple aggregate functions in a single query. For example, `SELECT COUNT(*), AVG(price), MAX(price) FROM products;` will give us the total count, the average price, and the maximum price, all in one result.
+* `SELECT COUNT(*), AVG(price), MAX(price) FROM products;` --(get the count, average and max price of all products)
 
 ---
 
-### 14. Where Clause
+### 17. Group By Clause
+Imagine you want to know the average price of products in each category, or how many products you have in each category. Simply using aggregate functions on the entire table won't give you that level of detail. That's where GROUP BY comes in.
 
+The GROUP BY clause allows you to group rows that have the same values in specified columns. Then, you can apply aggregate functions to each of those groups.
 
----
+For example, if we want to count the number of products in each category, we can use `SELECT category, COUNT(*) FROM products GROUP BY category;`. This query will group all the rows by category and then count the number of rows in each group.
 
-### 15. LIMIT
+* `SELECT category, COUNT(*) FROM products GROUP BY category;`
 
+So, the result will show each unique category and the number of products in that category.
 
----
+Another example: `SELECT category, AVG(price) FROM products GROUP BY category;`. This will calculate the average price for each category.
 
-### 16. Order By Clause
+* `SELECT category, AVG(price) FROM products GROUP BY category;`
 
+You can also combine GROUP BY with ORDER BY to sort the results. For instance, `SELECT category, MAX(price) FROM products GROUP BY category ORDER BY MAX(price) DESC;` will find the highest price in each category and then sort the results by the highest price in descending order.
 
----
+* `SELECT category, MAX(price) FROM products GROUP BY category ORDER BY MAX(price) DESC;`
 
-### 17. Aggregate Functions
-
-
----
-
-### 18. Group By Clause
-
+When using GROUP BY, remember that any column in the SELECT list that is not in an aggregate function must be included in the GROUP BY clause. This ensures that the results are meaningful and accurate.
 
 ---
 
-### 19. Having
+### 18. Having
+
+We've just seen how powerful the GROUP BY clause is for summarizing data by categories. Now, let's take it a step further and learn how to filter those grouped results.
+
+Imagine you only want to see categories that have an average price above a certain threshold, or categories with more than a certain number of products. We can't use the WHERE clause for this, because WHERE filters individual rows before they are grouped. Instead, we use the HAVING clause.
+
+The HAVING clause is used to filter groups based on the results of aggregate functions. It comes after the GROUP BY clause and allows you to specify conditions based on the grouped data.
+
+For example, if we want to find categories with more than 10 products, we can use `SELECT category, COUNT(*) FROM products GROUP BY category HAVING COUNT(*) > 10;`. This query will first group the products by category, and then it will filter out any categories that have 10 or fewer products.
+
+* `SELECT category, COUNT(*) FROM products GROUP BY category HAVING COUNT(*) > 10;`
+
+Another example: `SELECT category, AVG(price) FROM products GROUP BY category HAVING AVG(price) > 5000;`. This will show us only the categories where the average price is greater than 5000.
+
+* `SELECT category, AVG(price) FROM products GROUP BY category HAVING AVG(price) > 5000;`
+
+It's crucial to understand the difference between WHERE and HAVING. WHERE filters rows before grouping, while HAVING filters groups after grouping. Also, WHERE cannot use aggregate functions in its conditions, whereas HAVING is specifically designed for that purpose.
+
+So, if you need to filter your results based on the output of aggregate functions within grouped data, remember to use the HAVING clause.
+
+---
+
+### 19. SQL Order of Execution
+
+When you write a SQL query, the database doesn't execute the clauses in the order they appear in the query. Instead, it follows a specific logical order of operations. Understanding this order is essential for writing efficient and accurate queries.
+
+FROM and JOIN: The database first determines the tables involved in the query and how they are joined.
+WHERE: Rows that do not meet the WHERE clause conditions are filtered out.
+GROUP BY: Rows are grouped based on the specified columns.
+HAVING: Groups that do not meet the HAVING clause conditions are filtered out.
+SELECT: The database selects the specified columns and applies any expressions or aliases.
+DISTINCT: Duplicate rows are removed.
+ORDER BY: Rows are sorted based on the specified columns.
+LIMIT / OFFSET / FETCH: The number of rows returned is limited or offset.
+
+Why This Order Matters:
+
+Filtering Logic: WHERE eliminates rows before grouping, which impacts aggregate calculations.
+Aggregate Filtering: HAVING filters groups after aggregation, allowing conditions based on aggregate results.
+Sorting and Limiting: ORDER BY and LIMIT are applied last, ensuring the final result set is sorted and limited as needed.
+
+Example Scenario
+
+```sql
+SELECT category, AVG(price)
+FROM products
+WHERE price > 1000
+GROUP BY category
+HAVING AVG(price) > 5000
+ORDER BY AVG(price) DESC
+LIMIT 10;
+```
+
+Here's how it's executed:
+
+FROM products: The products table is accessed.
+WHERE price > 1000: Rows with price less than or equal to 1000 are removed.
+GROUP BY category: The remaining rows are grouped by category.
+HAVING AVG(price) > 5000: Groups with an average price of 5000 or less are removed.
+SELECT category, AVG(price): The category and average price are selected.
+ORDER BY AVG(price) DESC: The groups are sorted by average price in descending order.
+LIMIT 10: Only the top 10 groups are returned.
 
 ---
 
 ### 20. Modify Data
 
-Now let's look at how to modify data in a table 
+Alright, so we've learned how to create tables, insert data, and retrieve information. Now, let's look at how to modify existing data in a table using the UPDATE statement.
+
+The UPDATE statement allows us to change the values of one or more columns in a table. It's crucial for keeping our data accurate and up-to-date.
+
+Consider you want to update the prices of some products in your inventory
 
 * change price of iPhone 15 Pro Max to 10000
 * change the price of iPhone to 1000
+
+```sql
+UPDATE products
+SET price = 10000
+WHERE name = 'iPhone 15 Pro Max';
+```
+Let's break this down:
+
+UPDATE products: This specifies the table we want to modify, which is 'products'.
+SET price = 10000: This sets the new value for the 'price' column to 10,000.
+WHERE name = 'iPhone 15 Pro Max': This is the crucial part. It specifies the condition that determines which rows will be updated. In this case, we're only updating the row where the 'name' column is exactly 'iPhone 15 Pro Max'.
 
 ```sql
 update products
@@ -326,6 +454,44 @@ where name like 'iPhone%'; -- this would update any name with "iPhone"
 ---
 
 ### 21. Modify Table
+
+Now, let's see how to modify the structure of our tables using the ALTER TABLE statement. 
+This is essential for making changes to your database objects after you've already created tables.
+
+First, let's look at how to rename a table. Suppose we want to temporarily rename our 'products' table to 'products_temp'. We can do this with the following query:
+
+* `ALTER TABLE products RENAME TO products_temp;`  -- renames the 'products' table to 'products_temp'. 
+
+It's a simple way to change the name of your table.
+
+If you want to change it back, or rename it again, you can use the same command, replacing the old and new names:
+
+```sql
+ALTER TABLE products_temp RENAME TO products;  --This renames 'products_temp' back to 'products'.
+```
+
+Next, let's see how to rename a column within a table. 
+For example, if we want to rename the 'product_name' column to just 'name' in our 'products' table, we can use:
+
+```sql
+ALTER TABLE products RENAME COLUMN product_name TO name;  --This command renames the 'product_name' column to 'name'. It's a straightforward way to change the names of your columns.
+```
+
+Finally, let's look at how to modify the data type of a column. Suppose we want to change the data type of the 'price' column in our 'products' table to an integer. We can use:
+
+```sql
+ALTER TABLE products ALTER COLUMN price TYPE INT;  --This command changes the data type of the 'price' column to integer.
+```
+
+Important Notes:
+
+When changing data types, be aware that you might lose data if the new data type cannot accommodate the existing data. 
+For example, if you try to change a VARCHAR column containing text to an INT column, you'll likely encounter errors.
+The exact syntax for altering tables can vary slightly between different database systems (like MySQL, PostgreSQL, SQL Server, etc.). 
+Always refer to the documentation for your specific database.
+Renaming tables or columns can affect any queries or applications that rely on the old names, so be sure to update those as well.
+Use ALTER TABLE carefully and always back up your data before making significant changes.
+
 ```sql
 
 alter table products rename to products_temp;
