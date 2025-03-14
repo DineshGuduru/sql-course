@@ -25,13 +25,8 @@
 21. [Modify Table](#21-modify-table)
 22. [Remove Data](#22-remove-data)
 23. [Remove / Drop Table](#23-remove--drop-table)
-24. [Primary Key Constraint](#24-primary-key-constraint)
+24. [Consstraints](#24-constraints)
 25. [Load Data with Constraints & Identity Column](#25-load-data-with-constraints--identity-column)
-26. [Create Orders Dataset](#26-create-orders-dataset)
-27. [JOINS IN SQL](#27-joins-in-sql)
-28. [UNION IN SQL](#28-union-in-sql)
-29. [SUB QUERIES](#29-sub-queries)
-30. [VIEWS](#30-views)
 
 ---
 
@@ -508,34 +503,84 @@ alter table products alter column price type int;
 
 ### 22. Remove Data
 
-```sql
--- remove products costing over 1000
-delete from products
-where price > 1000;
+Sometimes, we need to delete specific rows or even clear an entire table. SQL provides two main commands for this: DELETE and TRUNCATE
 
+First, let's look at the DELETE statement. This command allows us to remove specific rows from a table based on a condition.
+
+For example, we're cleaning up our product list and want to remove any items that are no longer in stock, indicated by a 'quantity' column being zero. We can use:
+
+```sql
+-- remove from products where quantity is zero
+DELETE FROM products
+WHERE quantity = 0;
+```
+This command will delete all rows from the 'products' table where the 'price' column is quantity is zero.
+
+For example, suppose we've decided to discontinue selling a particular model, say, the 'Old Phone Model'. We want to remove all entries for this model from our 'products' table. 
+We can use the following query:
+
+```sql
 -- remove all products other than iPhone
 delete from products
-where name not like 'iPhone%';
+where name = 'Old iPhone Model';
+```
 
+If you want to delete all rows from a table, you can use the DELETE statement without a WHERE clause:
+
+```sql
 -- remove all products
 delete from products;
+```
 
+This will remove every single row from the 'products' table, but it will not reset the table's structure or identity sequence.
+
+Now, let's talk about the TRUNCATE TABLE command. This command is different from DELETE in that it removes all rows from a table and resets the table's structure.
+
+
+```sql
 truncate table products; -- this is a DDL command
 ```
+
+When to Use Which?
+
+Use DELETE when you need to remove specific rows based on conditions or when you need to be able to roll back the changes.
+Use TRUNCATE when you need to quickly remove all rows from a table and reset its structure, especially for large tables.
 
 ---
 
 ### 23. Remove / Drop Table
+
+Now, let's talk about how to completely remove a table from your database using the DROP TABLE command. This is a powerful command that permanently deletes a table and all its data, so it should be used with extreme caution.
+
+
 ```sql
 
 drop table products;
+```
+This command will delete the 'products' table and all the data it contains. Once you execute this command, the table is gone, and you cannot recover it unless you have a backup of your database.
 
+However, there's a potential issue: if the table you're trying to drop doesn't exist, the DROP TABLE command will result in an error. To prevent this, SQL provides the IF EXISTS clause.
+
+```sql
 drop table if exists products;
 ```
 
+This command will check if the 'products' table exists. If it does, it will drop the table. If it doesn't exist, the command will simply do nothing and will not produce an error.
+
+Remember, DROP TABLE is a destructive operation. Use it wisely and always back up your data before making significant changes to your database.
+
 ---
 
-### 24. Primary Key Constraint
+### 24. Constraints
+
+SQL constraints are rules you set to keep your data correct and reliable. They stop bad data from entering your tables, keeping your database consistent. Let's look at the main types of constraints.
+
+#### Primary Key Constraint
+
+Primary Key constraint. A primary key is a column or a set of columns that uniquely identifies each row in a table. It ensures that every row is distinguishable and serves as the foundation for relationships between tables.
+
+Here's how you define a primary key when creating a table:
+
 ```sql
 
 CREATE TABLE products (
@@ -548,7 +593,13 @@ CREATE TABLE products (
     category VARCHAR(50),
     constraint pk_prd primary key(id)
 );
+```
+In this example, product_id is defined as the primary key. This means that:
 
+Uniqueness: No two rows can have the same product_id.
+Not Null: The product_id column cannot contain null values.
+
+```sql
 CREATE TABLE products (
     product_id INTEGER,
     product_name VARCHAR(255),
@@ -559,9 +610,14 @@ CREATE TABLE products (
     category VARCHAR(50),
     CONSTRAINT products_pk PRIMARY KEY(id)
 );
+```
+This achieves the same result, but it explicitly names the constraint products_pk. Naming constraints is a good practice for better database management.
 
 --create a composite primary key - primary key with multiple columns
 
+Sometimes, a single column isn't enough to uniquely identify a row. In such cases, you can create a composite primary key, which consists of multiple columns.
+
+```sql
 CREATE TABLE products (
     product_id INTEGER,
     product_name VARCHAR(255),
@@ -574,6 +630,44 @@ CREATE TABLE products (
 );
 
 ```
+
+In this case, the combination of product_id and product_name must be unique for each row. This means that you can have two products with the same product_id or the same product_name, but not both.
+
+#### NOT NULL Constraint:
+
+The NOT NULL constraint ensures that a column cannot contain null values. This is essential for columns that must always have a value.
+
+Example: `product_name VARCHAR(255) NOT NULL`
+
+#### UNIQUE Constraint:
+
+The UNIQUE constraint ensures that all values in a column or set of columns are unique. Unlike the primary key, it allows null values unless combined with a NOT NULL constraint.
+
+Example: `email VARCHAR(255) UNIQUE`
+
+#### CHECK Constraint:
+
+The CHECK constraint defines a condition that must be met for the values in a column. It allows you to enforce specific business rules or data validation.
+
+Example: `price DECIMAL CHECK (price > 0);` --(ensures price is always positive)
+
+#### DEFAULT Constraint:
+
+The DEFAULT constraint provides a default value for a column when no value is specified during an insert.
+
+Example: `created_at DATE DEFAULT CURRENT_DATE`
+
+How to Define Constraints:
+
+Constraints can be defined when creating a table using the CREATE TABLE statement.
+They can also be added to an existing table using the ALTER TABLE statement.
+
+```sql
+ALTER TABLE products
+ADD CONSTRAINT check_stock CHECK (stock_quantity >= 0);
+```
+
+In this example, we add a CHECK constraint to ensure that the stock_quantity is never negative.
 
 ---
 
@@ -609,26 +703,7 @@ values(default,'Macbook Pro',2000,to_date('10-02-2021','dd-mm-yyyy'));
 insert into products (id,name,price,release_date)
 values(default,'AirPods',400,to_date('15-04-2022','dd-mm-yyyy'));
 ```
-### 26. Create Orders Dataset
-
-# Add the content for the Orders Dataset here.
-
-### 27. JOINS IN SQL
 
 ---
 
-### 27. UNION IN SQL
 
--- UNION vs UNION ALL
-
-
----
-
-### 29. SUB QUERIES
-
-
----
-
-### 30. VIEWS
-
----
