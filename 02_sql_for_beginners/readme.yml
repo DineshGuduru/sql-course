@@ -25,8 +25,6 @@
 21. [Modify Table](#21-modify-table)
 22. [Remove Data](#22-remove-data)
 23. [Remove / Drop Table](#23-remove--drop-table)
-24. [Consstraints](#24-constraints)
-25. [Load Data with Constraints & Identity Column](#25-load-data-with-constraints--identity-column)
 
 ---
 
@@ -50,7 +48,8 @@ SQL is very simple to understand, use, and learn. But the complex part of it is 
 
 That's why I've included a list of exercises in the description. I have a GitHub repo that'll have a bunch of exercises with their solutions and the results so that you can work through those exercises after watching this video to get a better understanding of how SQL works and how to use it.
 
-Also, I'm going to be creating additional videos relating to topics that are more difficult to understand as we go through this. So in the coming weeks and months, I'm going to have additional videos going over the more difficult topics of SQL. Let me know in the comments down below which topics you find the most confusing from this video so that I can make sure to dedicate extra time and videos to making those easier to understand for you. So without any further ado, let's get started.
+Also, I'm going to be creating additional videos relating to topics that are more difficult to understand as we go through this. So in the coming weeks and months, I'm going to have additional videos going over the advanced topics of SQL. 
+Let me know in the comments down below if any topic is confusing from this video so that I can make sure to dedicate extra time and create a video to make those easier to understand for you. So without any further ado, let's get started.
 
 ---
 
@@ -570,140 +569,3 @@ This command will check if the 'products' table exists. If it does, it will drop
 Remember, DROP TABLE is a destructive operation. Use it wisely and always back up your data before making significant changes to your database.
 
 ---
-
-### 24. Constraints
-
-SQL constraints are rules you set to keep your data correct and reliable. They stop bad data from entering your tables, keeping your database consistent. Let's look at the main types of constraints.
-
-#### Primary Key Constraint
-
-Primary Key constraint. A primary key is a column or a set of columns that uniquely identifies each row in a table. It ensures that every row is distinguishable and serves as the foundation for relationships between tables.
-
-Here's how you define a primary key when creating a table:
-
-```sql
-
-CREATE TABLE products (
-    product_id INTEGER PRIMARY KEY,
-    product_name VARCHAR(255),
-    description VARCHAR(1000),
-    price DECIMAL,
-    stock_quantity INTEGER,
-    created_at DATE,
-    category VARCHAR(50),
-    constraint pk_prd primary key(id)
-);
-```
-In this example, product_id is defined as the primary key. This means that:
-
-Uniqueness: No two rows can have the same product_id.
-Not Null: The product_id column cannot contain null values.
-
-```sql
-CREATE TABLE products (
-    product_id INTEGER,
-    product_name VARCHAR(255),
-    description VARCHAR(1000),
-    price DECIMAL,
-    stock_quantity INTEGER,
-    created_at DATE,
-    category VARCHAR(50),
-    CONSTRAINT products_pk PRIMARY KEY(id)
-);
-```
-This achieves the same result, but it explicitly names the constraint products_pk. Naming constraints is a good practice for better database management.
-
---create a composite primary key - primary key with multiple columns
-
-Sometimes, a single column isn't enough to uniquely identify a row. In such cases, you can create a composite primary key, which consists of multiple columns.
-
-```sql
-CREATE TABLE products (
-    product_id INTEGER,
-    product_name VARCHAR(255),
-    description VARCHAR(1000),
-    price DECIMAL,
-    stock_quantity INTEGER,
-    created_at DATE,
-    category VARCHAR(50),
-    CONSTRAINT products_pk PRIMARY KEY(id,name)
-);
-
-```
-
-In this case, the combination of product_id and product_name must be unique for each row. This means that you can have two products with the same product_id or the same product_name, but not both.
-
-#### NOT NULL Constraint:
-
-The NOT NULL constraint ensures that a column cannot contain null values. This is essential for columns that must always have a value.
-
-Example: `product_name VARCHAR(255) NOT NULL`
-
-#### UNIQUE Constraint:
-
-The UNIQUE constraint ensures that all values in a column or set of columns are unique. Unlike the primary key, it allows null values unless combined with a NOT NULL constraint.
-
-Example: `email VARCHAR(255) UNIQUE`
-
-#### CHECK Constraint:
-
-The CHECK constraint defines a condition that must be met for the values in a column. It allows you to enforce specific business rules or data validation.
-
-Example: `price DECIMAL CHECK (price > 0);` --(ensures price is always positive)
-
-#### DEFAULT Constraint:
-
-The DEFAULT constraint provides a default value for a column when no value is specified during an insert.
-
-Example: `created_at DATE DEFAULT CURRENT_DATE`
-
-How to Define Constraints:
-
-Constraints can be defined when creating a table using the CREATE TABLE statement.
-They can also be added to an existing table using the ALTER TABLE statement.
-
-```sql
-ALTER TABLE products
-ADD CONSTRAINT check_stock CHECK (stock_quantity >= 0);
-```
-
-In this example, we add a CHECK constraint to ensure that the stock_quantity is never negative.
-
----
-
-### 25. Load data with constraints & Identity column
-```sql
-
-insert into products (id,name,price,release_date)
-values(1,'iPhone 15',900,to_date('22-08-2023','dd-mm-yyyy'));
-insert into products (id,name,price,release_date)
-values(1,'Macbook Pro',2000,to_date('10-02-2021','dd-mm-yyyy'));
-insert into products (id,name,price,release_date)
-values(1,'AirPods',400,to_date('15-04-2022','dd-mm-yyyy'));
-
-insert into products (id,name,price,release_date)
-values(1,'iPhone 15',900,to_date('22-08-2023','dd-mm-yyyy'));
-insert into products (id,name,price,release_date)
-values(2,'Macbook Pro',2000,to_date('10-02-2021','dd-mm-yyyy'));
-insert into products (id,name,price,release_date)
-values(3,'AirPods',400,to_date('15-04-2022','dd-mm-yyyy'));
-
-drop table products;
-create table products
-(
-    id int generated always as identity primary key,
-    name varchar(50) ,
-    price float,
-    release_date date
-);
-insert into products (id,name,price,release_date)
-values(default,'iPhone 15',900,to_date('22-08-2023','dd-mm-yyyy'));
-insert into products (id,name,price,release_date)
-values(default,'Macbook Pro',2000,to_date('10-02-2021','dd-mm-yyyy'));
-insert into products (id,name,price,release_date)
-values(default,'AirPods',400,to_date('15-04-2022','dd-mm-yyyy'));
-```
-
----
-
-
