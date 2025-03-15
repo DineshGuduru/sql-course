@@ -122,11 +122,11 @@ TCL - Transaction Control Language
 * TCL commands are used to manage transactions within the database. Transactions are a sequence of operations that are treated as a single unit
 * `BEGIN TRANSACTION, COMMIT and ROLLBACK` are TCL commands
 
-Each of these types plays a vital role in managing and manipulating your database. We'll explore these in more detail as we progress through the course.
-
 ---
 
 ### 7. Create a new test Database
+
+Let's start writing some sql commands from creating a database 
 
 We need to create a database first before creating tables and loading data, because we don't actually have any databases in our server that we've created yet 
 
