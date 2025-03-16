@@ -1,6 +1,20 @@
 # SQL Joins Explained
 
-Namaste! Welcome to our SQL class. Today, we are going to learn about a very important concept called **Joins**. Think of joins as a way to combine data from two or more tables in your database based on a related column between them. It's like bringing information from different files together into one report.
+Hey everyone, Today, we are going to learn about **Joins** in SQL. 
+
+### Why Joins
+
+"Why do we even need joins?" Well, think about it. In most real-world databases, your information isn't stored in just one massive table. Instead, it's often broken down into multiple, smaller, more manageable tables, each focusing on a specific set of data.
+
+For example, you might have one table containing customer information like names and addresses, and another table listing their orders. But what if you want to see a list of all customers along with the orders they've placed? That's where joins come in!
+
+In essence, SQL joins allow us to combine data from two or more tables based on a related column between them. Joins lets you bring together information that's spread across different tables, giving you a more complete and insightful view of your data.
+
+Now before we dive into the specifics, it's important to remember that joins in SQL aren't a one-size-fits-all solution. As you'll see, there are various types of joins available. While the basic concept of combining tables is pretty simple to grasp, becoming expert in joins comes down to understanding which kind of join to use in different scenarios to achieve the exact results you need.
+
+and this is one of the very important topics for the SQL interviews
+
+So, in this video, we're going to explore the different types of SQL joins and see how they work in practice.
 
 To understand this better, let's first create two simple tables. Imagine we have a table called **Products** which stores information about the items we sell, and another table called **Categories** which tells us what type of product each item belongs to.
 
@@ -184,10 +198,17 @@ product_id	product_name	category_id	category_id	category_name
 
 As you can see, each product is now combined with every category.
 
+SELF JOIN:
+
+Host: Finally, let's briefly touch upon the SELF JOIN. A self join is used to join a table to itself. This is useful when you have hierarchical data within a single table, for example, employees and their managers in an employee table. You would essentially treat the table as two separate tables and join them based on a relationship within the table itself, like an EmployeeID and a ManagerID column.
+
+
 Key Takeaways:
 INNER JOIN: Returns only matching rows from both tables.
 LEFT JOIN: Returns all rows from the left table and matching rows from the right table (with NULL for non-matches from the right).
 RIGHT JOIN: Returns all rows from the right table and matching rows from the left table (with NULL for non-matches from the left).
 FULL OUTER JOIN: Returns all rows from both tables, with NULL where there are no matches.
 CROSS JOIN: Returns every possible combination of rows from both tables.
+SELF JOIN: 
+
 Understanding joins is crucial for working effectively with relational databases. They allow you to combine and analyze data from different tables in meaningful ways. Practice writing these queries with different tables to solidify your understanding. Dhanyavaad!
