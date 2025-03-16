@@ -1,6 +1,6 @@
 # SQL Joins Explained
 
-Hey everyone, Today, we are going to learn about **Joins** in SQL. 
+Hey everyone, Let's talk about **Joins** in SQL. 
 
 ### Why Joins
 
