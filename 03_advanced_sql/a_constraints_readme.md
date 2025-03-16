@@ -149,6 +149,61 @@ The DEFAULT constraint provides a default value for a column when no value is sp
 
 Example: created_at DATE DEFAULT CURRENT_DATE
 
+Foreign Key
+
+Definition: A foreign key is a column or set of columns in a database table that refers to the primary key of another table.
+Purpose:
+It establishes a link between two tables, creating a relationship.   
+It enforces referential integrity, meaning that the values in the foreign key column must match values in the primary key column of the related table.   
+It helps to maintain data consistency.   
+Characteristics:
+It refers to a primary key in another table.
+It can contain null values (unless a NOT NULL constraint is added).
+A table can have multiple foreign keys.   
+The foreign key column data type should match the primary key column data type of the related table.
+
+   
+```sql
+-- FOREIGN KEY Constraint
+DROP TABLE IF EXISTS categories;
+
+CREATE TABLE categories (
+    category_id INTEGER PRIMARY KEY,
+    category_name VARCHAR(50) UNIQUE NOT NULL
+);
+
+-- Insert sample categories
+INSERT INTO categories (category_id, category_name) VALUES
+(1, 'Electronics'),
+(2, 'Computers'),
+(3, 'Audio');
+
+DROP TABLE IF EXISTS products;
+
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY,
+    product_name VARCHAR(255),
+    description VARCHAR(1000),
+    price DECIMAL,
+    stock_quantity INTEGER,
+    created_at DATE,
+    category_id INTEGER REFERENCES categories(category_id)
+);
+
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category_id)
+values(1, 'iPhone 15', 'Latest iPhone', 900, 100, to_date('22-08-2023','dd-mm-yyyy'), 1);
+
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category_id)
+values(2, 'Macbook Pro', 'Powerful laptop', 2000, 50, to_date('10-02-2021','dd-mm-yyyy'), 2);
+
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category_id)
+values(3, 'AirPods', 'Wireless earbuds', 400, 200, to_date('15-04-2022','dd-mm-yyyy'), 3);
+
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category_id)
+values(4, 'AirPods Pro', 'Wireless earbuds', 400, 200, to_date('15-04-2022','dd-mm-yyyy'), 4);
+
+```
+
 How to Define Constraints
 Constraints can be defined when creating a table using the CREATE TABLE statement. They can also be added to an existing table using the ALTER TABLE statement.
 
