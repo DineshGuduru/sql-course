@@ -37,7 +37,7 @@ Here's how you define a primary key when creating a table:
 ```sql
 
 CREATE TABLE products (
-    product_id INTEGER PRIMARY KEY,
+    product_id INTEGER,
     product_name VARCHAR(255),
     description VARCHAR(1000),
     price DECIMAL,
@@ -61,6 +61,40 @@ In this example, product_id is defined as the primary key. This means that:
 
 Uniqueness: No two rows can have the same product_id.
 Not Null: The product_id column cannot contain null values.
+
+Now, let's explore how constraints, particularly primary keys, and identity columns impact how we load data into our tables. We'll also see how to use identity columns to automatically generate unique IDs, making data insertion more efficient.
+
+First, let's examine what happens when we attempt to insert data with duplicate primary key values. In our examples, we'll use product_id as our primary key column and product_name for the product's name.
+
+```sql
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
+values(1, 'iPhone 15', 'Latest iPhone', 900, 100, to_date('22-08-2023','dd-mm-yyyy'), 'Electronics');
+
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
+values(1, 'Macbook Pro', 'Powerful laptop', 2000, 50, to_date('10-02-2021','dd-mm-yyyy'), 'Computers');
+
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
+values(1, 'AirPods', 'Wireless earbuds', 400, 200, to_date('15-04-2022','dd-mm-yyyy'), 'Audio');
+```
+
+If the product_id column has a primary key constraint, these inserts will fail after the first one. Why? Because primary keys enforce uniqueness, and we're trying to insert multiple rows with the same product_id value of 1. The database will reject these subsequent attempts to insert a row with a duplicate primary key.
+
+To resolve this, we must ensure each row has a unique product_id:
+
+```sql
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
+values(1, 'iPhone 15', 'Latest iPhone', 900, 100, to_date('22-08-2023','dd-mm-yyyy'), 'Electronics');
+
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
+values(2, 'Macbook Pro', 'Powerful laptop', 2000, 50, to_date('10-02-2021','dd-mm-yyyy'), 'Computers');
+
+insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
+values(3, 'AirPods', 'Wireless earbuds', 400, 200, to_date('15-04-2022','dd-mm-yyyy'), 'Audio');
+```
+
+Now, each row has a unique product_id, and the inserts will succeed. It's crucial role of primary keys in maintaining data integrity.
+
+
 
 ```sql
 CREATE TABLE products (
@@ -127,37 +161,6 @@ In this example, we add a CHECK constraint to ensure that the stock_quantity is 
 
 ### 2. Load Data with Constraints & Identity Column
 
-Now, let's explore how constraints, particularly primary keys, and identity columns impact how we load data into our tables. We'll also see how to use identity columns to automatically generate unique IDs, making data insertion more efficient.
-
-First, let's examine what happens when we attempt to insert data with duplicate primary key values. In our examples, we'll use product_id as our primary key column and product_name for the product's name.
-
-```sql
-insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
-values(1, 'iPhone 15', 'Latest iPhone', 900, 100, to_date('22-08-2023','dd-mm-yyyy'), 'Electronics');
-
-insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
-values(1, 'Macbook Pro', 'Powerful laptop', 2000, 50, to_date('10-02-2021','dd-mm-yyyy'), 'Computers');
-
-insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
-values(1, 'AirPods', 'Wireless earbuds', 400, 200, to_date('15-04-2022','dd-mm-yyyy'), 'Audio');
-```
-
-If the product_id column has a primary key constraint, these inserts will fail after the first one. Why? Because primary keys enforce uniqueness, and we're trying to insert multiple rows with the same product_id value of 1. The database will reject these subsequent attempts to insert a row with a duplicate primary key.
-
-To resolve this, we must ensure each row has a unique product_id:
-
-```sql
-insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
-values(1, 'iPhone 15', 'Latest iPhone', 900, 100, to_date('22-08-2023','dd-mm-yyyy'), 'Electronics');
-
-insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
-values(2, 'Macbook Pro', 'Powerful laptop', 2000, 50, to_date('10-02-2021','dd-mm-yyyy'), 'Computers');
-
-insert into products (product_id, product_name, description, price, stock_quantity, created_at, category)
-values(3, 'AirPods', 'Wireless earbuds', 400, 200, to_date('15-04-2022','dd-mm-yyyy'), 'Audio');
-```
-
-Now, each row has a unique product_id, and the inserts will succeed. It's crucial role of primary keys in maintaining data integrity.
 
 However, manually managing unique IDs can be cumbersome and prone to errors, especially in large datasets. That's where identity columns come into play. An identity column automatically generates unique values for each new row, simplifying the insertion process and ensuring uniqueness.
 
