@@ -2,54 +2,49 @@
 
 Hey everyone, Let's talk about **Joins** in SQL. 
 
+we're going to explore the different types of SQL joins and see how they work in practice.
+
 ### Why Joins
 
 "Why do we even need joins?" Well, think about it. In most real-world databases, your information isn't stored in just one massive table. Instead, it's often broken down into multiple, smaller, more manageable tables, each focusing on a specific set of data.
 
-For example, you might have one table containing customer information like names and addresses, and another table listing their orders. But what if you want to see a list of all customers along with the orders they've placed? That's where joins come in!
+For example, you might have one table containing products information like product_name, and another table listing the product_caregory. But what if you want to see a list of all products along with the product category? That's where joins come in!
 
-In essence, SQL joins allow us to combine data from two or more tables based on a related column between them. Joins lets you bring together information that's spread across different tables, giving you a more complete and insightful view of your data.
+In essence, SQL joins allow us to combine data from two or more tables based on a related column between them. Joins lets you bring together information that's spread across different tables, giving you a complete view of your data.
 
-Now before we dive into the specifics, it's important to remember that joins in SQL aren't a one-size-fits-all solution. As you'll see, there are various types of joins available. While the basic concept of combining tables is pretty simple to grasp, becoming expert in joins comes down to understanding which kind of join to use in different scenarios to achieve the exact results you need.
+Now before we dive into the details, remember that joins in SQL are not a one-size-fits-all solution. As you'll see, there are various types of joins available. While the basic concept of combining tables is pretty simple to grasp, becoming expert in joins comes down to understanding which kind of join to use in different scenarios to achieve the exact results you need.
 
-and this is one of the very important topics for the SQL interviews
-
-So, in this video, we're going to explore the different types of SQL joins and see how they work in practice.
+and this is one of the very important topics for the SQL interviews as well
 
 To understand this better, let's first create two simple tables. Imagine we have a table called **Products** which stores information about the items we sell, and another table called **Categories** which tells us what type of product each item belongs to.
 
 Here's how our **Products** table might look:
 
 ```sql
-CREATE TABLE Products (
-    product_id INT PRIMARY KEY,
-    product_name VARCHAR(100),
-    category_id INT
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS categories;
+
+-- Create products table (postgreSQL)
+
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY,
+    product_name VARCHAR(255),
+    description VARCHAR(1000),
+    price DECIMAL,
+    stock_quantity INTEGER,
+    created_at DATE,
+    category_id INTEGER REFERENCES categories(category_id)
 );
 
-INSERT INTO Products (product_id, product_name, category_id) VALUES
-(1, 'Laptop', 1),
-(2, 'Mouse', 2),
-(3, 'Keyboard', 2),
-(4, 'Tablet', 1),
-(5, 'Smartphone', 1),
-(6, 'Monitor', NULL);
-```
 
-And here's our Categories table:
 
-```sql
-CREATE TABLE Categories (
-    category_id INT PRIMARY KEY,
-    category_name VARCHAR(50)
+-- Create categories table
+CREATE TABLE categories (
+    category_id SERIAL PRIMARY KEY,
+    category_name VARCHAR(50) UNIQUE NOT NULL
 );
-
-INSERT INTO Categories (category_id, category_name) VALUES
-(1, 'Electronics'),
-(2, 'Accessories'),
-(3, 'Books');
-Now, let's talk about the different types of joins.
 ```
+
 1. INNER JOIN (The Common Ground)
 2. 
 Think of an INNER JOIN as finding the common ground between two tables. It only returns rows where there is a match in both tables based on the specified joining condition. In our case, we can join Products and Categories on the category_id column.
