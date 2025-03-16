@@ -2,6 +2,8 @@
 
 In this video, I will be covering SQL constraints and how to load data with constraints and identity columns.
 
+Let's talk about Constraints and Identity Columns in SQL and how to load data into a table using constraints and Identity columns
+
 ## Table of Contents
 
 1.  [Constraints](#constraints)
@@ -16,15 +18,28 @@ In this video, I will be covering SQL constraints and how to load data with cons
 
 ### 1. Constraints
 
-SQL constraints are rules you set to keep your data correct. Constraints help you stop bad data from entering your tables, keeping your database consistent. As we discuss further you will get some good understanding of how constrants help us achieve this. Let's look at the main types of constraints.
+So What are constraints ?
+
+SQL constraints are rules you set to keep your data correct. Constraints help you stop bad data from entering your tables, hekps you keep your database consistent. As we discuss further you will get some good understanding of how constraints help us achieve this. and now, Let's look at the main types of constraints.
 
 ### Primary Key Constraint
 
-A primary key is a column or a set of columns that uniquely identifies each row in a table. It ensures that every row is distinguishable and serves as the foundation for relationships between tables.
+A primary key is a column or a set of columns that uniquely identifies each row in a table. It ensures that every row is distinguishable and serves as the basic constraint for relationships between tables.
 
 Here's how you define a primary key when creating a table:
 
 ```sql
+
+CREATE TABLE products (
+    product_id INTEGER ,
+    product_name VARCHAR(255),
+    description VARCHAR(1000),
+    price DECIMAL,
+    stock_quantity INTEGER,
+    created_at DATE,
+    category VARCHAR(50)
+);
+
 CREATE TABLE products (
     product_id INTEGER PRIMARY KEY,
     product_name VARCHAR(255),
@@ -32,8 +47,7 @@ CREATE TABLE products (
     price DECIMAL,
     stock_quantity INTEGER,
     created_at DATE,
-    category VARCHAR(50),
-    constraint pk_prd primary key(product_id)
+    category VARCHAR(50)
 );
 ```
 
