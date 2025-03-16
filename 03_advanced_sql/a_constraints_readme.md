@@ -1,6 +1,6 @@
 # SQL Constraints and Identity Columns
 
-This document covers SQL constraints and how to load data with constraints and identity columns.
+In this video, I will be covering SQL constraints and how to load data with constraints and identity columns.
 
 ## Table of Contents
 
@@ -16,7 +16,7 @@ This document covers SQL constraints and how to load data with constraints and i
 
 ### 1. Constraints
 
-SQL constraints are rules you set to keep your data correct and reliable. They stop bad data from entering your tables, keeping your database consistent. Let's look at the main types of constraints.
+SQL constraints are rules you set to keep your data correct. Constraints help you stop bad data from entering your tables, keeping your database consistent. As we discuss further you will get some good understanding of how constrants help us achieve this. Let's look at the main types of constraints.
 
 ### Primary Key Constraint
 
