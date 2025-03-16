@@ -20,18 +20,24 @@ Let's talk about Constraints and Identity Columns in SQL and how to load data in
 
 So What are constraints ?
 
-SQL constraints are rules you set to keep your data correct. Constraints help you stop bad data from entering your tables, hekps you keep your database consistent. As we discuss further you will get some good understanding of how constraints help us achieve this. and now, Let's look at the main types of constraints.
+SQL constraints are rules we set on tables to keep your data correct. Constraints help you stop bad data from entering your tables and keeps the data consistent. As we discuss further you will get some good understanding of how constraints help us achieve all of this. 
+
+As I said constraints are the rules, there are differet types of rules that will be applied on columns in tables 
+
+and now, Let's look at what they are.
 
 ### Primary Key Constraint
 
-A primary key is a column or a set of columns that uniquely identifies each row in a table. It ensures that every row is distinguishable and serves as the basic constraint for relationships between tables.
+THe most nasic and the important one is the primary key constraint
+
+A primary key is a column or a set of columns that helps us uniquely identify each row in a table. It ensures that every row is distinguishable and serves as the basic constraint for relationships between tables.
 
 Here's how you define a primary key when creating a table:
 
 ```sql
 
 CREATE TABLE products (
-    product_id INTEGER ,
+    product_id INTEGER PRIMARY KEY,
     product_name VARCHAR(255),
     description VARCHAR(1000),
     price DECIMAL,
