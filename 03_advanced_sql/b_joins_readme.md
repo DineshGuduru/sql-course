@@ -4,13 +4,17 @@ Hey everyone, In this video, we're going to explore the different types of joins
 
 ### Why Joins
 
-"Why do we even need joins?" Well, think about it. In most real-world databases, your information isn't stored in just one massive table. Instead, it's often broken down into multiple, smaller, more manageable tables, each focusing on a specific set of data.
+Why do we even need joins? Well, consider this: in most real-world databases, information isn't stored in just one massive table. Instead, it's often broken down into multiple, smaller, more manageable tables, each focusing on a specific set of data.
 
-For example, you might have one table containing products information like product_name, and another table listing the product_category. But what if you want to see a list of all products along with the product category? That's where joins come in!
+SQL joins allow us to combine data from two or more tables based on a related column, providing a complete view of our information.
 
-In simple terms, SQL joins allow us to combine data from two or more tables based on a related column between them, giving us a complete view of our data.
+For example, imagine you have one table containing product information like product_name, and another table listing product_category. But what if you want to see a list of all products along with their respective product categories? That's precisely where joins become indispensable!
 
-Now before we dive into the details, remember that joins in SQL are not a one-size-fits-all solution. As you'll see, there are various types of joins available. While the basic concept of combining tables is pretty simple to grasp, becoming expert in joins comes down to understanding which kind of join to use in different scenarios to achieve the exact results you need. and this is one of the very important topics for the SQL interviews as well as your daily job if your job is to deal with SQL.
+Joins enable us to combine the products table with the categories table using a common, related column, such as category_id. When we perform a join, the category_id will be matched across both tables. This allows the product name to be combined with its corresponding category. For instance, if 'iPhone 15' has category_id 4, and category_id 4 corresponds to 'Mobile' in the categories table, they will be linked. Similarly, 'Macbook Pro' will map to 'Laptops,' 'Airpods' to 'Accessories,' and 'Apple Watch' to 'Wearables.'
+
+All of this data integration is performed in SQL using joins.
+
+Now, before we delve into the details, remember that joins in SQL are not a one-size-fits-all solution. As you'll discover, there are various types of joins available. While the basic concept of combining tables is relatively simple to grasp, becoming proficient in joins hinges on understanding which type of join to use in different scenarios to achieve the exact results you need. This is a crucial topic for SQL interviews, as well as for your daily work if your job involves SQL.
 
 let's first create two simple tables and get some good understanding of what data we have in those 2 tables. Imagine we have a table called **Products** which stores information about the items or products we sell, and another table called **Categories** which tells us what type of product each item belongs to.
 
