@@ -27,7 +27,7 @@ DROP TABLE IF EXISTS departments;
 CREATE TABLE departments (
     department_id INT PRIMARY KEY,
     department_name VARCHAR(50) UNIQUE NOT NULL,
-    location VARCHAR(50)
+    location VARCHAR(50) -- This column will now hold country names
 );
 
 -- 2. Create Employees Table
@@ -41,16 +41,16 @@ CREATE TABLE employees (
 
 -- DML (Data Manipulation Language)
 
--- Insert data into the Departments table
+-- Insert data into the Departments table with country names for location
 INSERT INTO departments (department_id, department_name, location) VALUES
-(101, 'Human Resources', 'Building A'),
-(102, 'Engineering', 'Building B'),
-(103, 'Sales', 'Building C'),
-(104, 'Marketing', 'Building C'),
-(105, 'Research', 'Building D'),       -- No employees assigned to this department
-(106, 'Customer Support', 'Building A'); -- No employees assigned to this department
+(101, 'Human Resources', 'India'),
+(102, 'Engineering', 'UK'),
+(103, 'Sales', 'India'),
+(104, 'Marketing', 'Ireland'),
+(105, 'Research', 'India'),       -- No employees assigned to this department
+(106, 'Customer Support', 'Ireland'); -- No employees assigned to this department
 
--- Insert data into the Employees table with Indian names
+-- Insert data into the Employees table (names remain Indian as requested previously)
 INSERT INTO employees (employee_id, employee_name, department_id, hire_date) VALUES
 (1, 'Aisha Sharma', 101, '2020-01-15'),
 (2, 'Bharat Kumar', 102, '2021-03-20'),
