@@ -12,57 +12,9 @@ In simple terms, SQL joins allow us to combine data from two or more tables base
 
 Now before we dive into the details, remember that joins in SQL are not a one-size-fits-all solution. As you'll see, there are various types of joins available. While the basic concept of combining tables is pretty simple to grasp, becoming expert in joins comes down to understanding which kind of join to use in different scenarios to achieve the exact results you need. and this is one of the very important topics for the SQL interviews as well as your daily job if your job is to deal with SQL.
 
-let's first create two simple tables and get some understanding of what data we have in those 2 tables. Imagine we have a table called **Employees** which stores information about the employees, their hire date and the department id they belong to, and another table called **Departments** which tells us department and the location of the department.
-
-Here's how our **Employees** and **Departments** table look:
-```sql
--- DDL (Data Definition Language)
-
--- Drop tables if they already exist to ensure a clean slate
--- Order matters for dropping: drop tables with foreign keys first.
-DROP TABLE IF EXISTS employees;
-DROP TABLE IF EXISTS departments;
-
--- 1. Create Departments Table
-CREATE TABLE departments (
-    department_id INT PRIMARY KEY,
-    department_name VARCHAR(50) UNIQUE NOT NULL,
-    location VARCHAR(50) -- This column will now hold country names
-);
-
--- 2. Create Employees Table
-CREATE TABLE employees (
-    employee_id INT PRIMARY KEY,
-    employee_name VARCHAR(100) NOT NULL,
-    department_id INT, -- This column will be the foreign key
-    hire_date DATE
-);
-
-
--- DML (Data Manipulation Language)
-
--- Insert data into the Departments table with country names for location
-INSERT INTO departments (department_id, department_name, location) VALUES
-(101, 'Human Resources', 'India'),
-(102, 'Engineering', 'UK'),
-(103, 'Sales', 'India'),
-(104, 'Marketing', 'Ireland'),
-(105, 'Research', 'India'),       -- No employees assigned to this department
-(106, 'Customer Support', 'Ireland'); -- No employees assigned to this department
-
--- Insert data into the Employees table (names remain Indian as requested previously)
-INSERT INTO employees (employee_id, employee_name, department_id, hire_date) VALUES
-(1, 'Aisha Sharma', 101, '2020-01-15'),
-(2, 'Bharat Kumar', 102, '2021-03-20'),
-(3, 'Chitra Singh', 102, '2022-06-10'),
-(4, 'Deepak Patel', 103, '2019-11-01'),
-(5, 'Esha Gupta', 104, '2023-08-25'),
-(6, 'Farhan Khan', NULL, '2024-01-05'), -- Employee with no assigned department
-(7, 'Geeta Devi', 999, '2023-02-14'), -- Employee with a department_id that does not exist
-(8, 'Harish Rao', 101, '2021-09-30');
-```
-
 let's first create two simple tables and get some good understanding of what data we have in those 2 tables. Imagine we have a table called **Products** which stores information about the items or products we sell, and another table called **Categories** which tells us what type of product each item belongs to.
+
+I will be attaching the link to all the queries I am using in this video in the video description.
 
 Here's how our **Products** and **Categories** table look:
 
