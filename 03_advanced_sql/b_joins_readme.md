@@ -14,7 +14,28 @@ Joins enable us to combine the products table with the categories table using a 
 
 All of this data integration is performed in SQL using joins.
 
-Now, before we delve into the details, remember that joins in SQL are not a one-size-fits-all solution. As you'll discover, there are various types of joins available. While the basic concept of combining tables is relatively simple to grasp, becoming proficient in joins hinges on understanding which type of join to use in different scenarios to achieve the exact results you need. This is a crucial topic for SQL interviews, as well as for your daily work if your job involves SQL.
+Now, before we delve into the details, remember that joins in SQL are not a one-size-fits-all solution. As you'll discover, there are various types of joins available. 
+
+The most basic ones are Inner Join, Left Join, Right Join and Full Join.. 
+
+
+In this video, we'll focus on what I call the 'Big Four' basic join types: 
+
+INNER JOIN: This is arguably the most common and intuitive join. An INNER JOIN returns only the rows where there's a match in both tables based on your specified join condition. Think of it as finding the common ground between two datasets.
+
+LEFT JOIN (or LEFT OUTER JOIN): A LEFT JOIN returns all the rows from the left table (the first table mentioned in your FROM clause) and only the matching rows from the right table. If there's no match in the right table, it will return NULL values for the right table's columns. This is incredibly useful when you want to see everything from one table and any related information from another.
+
+RIGHT JOIN (or RIGHT OUTER JOIN): As you might guess, the RIGHT JOIN is the inverse of the LEFT JOIN. It returns all the rows from the right table and only the matching rows from the left table. Again, NULL values will appear for non-matching columns from the left table. While less frequently used than LEFT JOIN (because you can often achieve the same result by simply swapping your tables and using a LEFT JOIN), it's important to understand its functionality.
+
+FULL JOIN (or FULL OUTER JOIN): A FULL JOIN returns all rows when there is a match in one of the tables. This means it combines the results of both LEFT JOIN and RIGHT JOIN. If a row in the left table doesn't have a match in the right table, it will still be included, with NULLs for the right table's columns. Similarly, if a row in the right table doesn't have a match in the left, it's included with NULLs for the left table's columns. Use a FULL JOIN when you want to see everything from both tables, regardless of whether a match exists.
+
+These four- INNER, LEFT, RIGHT, and FULL JOIN- are your foundational tools for combining data in SQL. 
+
+In the next couple of videos, we'll go through other important join types like SELF JOIN, NATURAL JOIN, and CROSS JOIN
+
+we'll also explore the advanced joins like LEFT ANTI JOIN, RIGHT ANTI JOIN, and FULL ANTI JOIN.
+
+While the basic concept of combining tables is relatively simple to grasp, becoming proficient in joins depends on understanding which type of join to use in different scenarios to achieve the exact results you need. This is a crucial topic for SQL interviews, as well as for your daily work if your job involves SQL.
 
 let's first create two simple tables and get some good understanding of what data we have in those 2 tables. Imagine we have a table called **Products** which stores information about the items or products we sell, and another table called **Categories** which tells us what type of product each item belongs to.
 
