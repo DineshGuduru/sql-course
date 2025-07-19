@@ -1,31 +1,84 @@
 # SQL Joins Explained
 
-Hey everyone, Let's talk about **Joins** in SQL. 
-
-we're going to explore the different types of SQL joins and see how they work in practice.
+Hey everyone, In this video, we're going to explore the different types of joins in SQL and see how they work in practice.
 
 ### Why Joins
 
 "Why do we even need joins?" Well, think about it. In most real-world databases, your information isn't stored in just one massive table. Instead, it's often broken down into multiple, smaller, more manageable tables, each focusing on a specific set of data.
 
-For example, you might have one table containing products information like product_name, and another table listing the product_caregory. But what if you want to see a list of all products along with the product category? That's where joins come in!
+For example, you might have one table containing products information like product_name, and another table listing the product_category. But what if you want to see a list of all products along with the product category? That's where joins come in!
 
-In essence, SQL joins allow us to combine data from two or more tables based on a related column between them. Joins lets you bring together information that's spread across different tables, giving you a complete view of your data.
+In simple terms, SQL joins allow us to combine data from two or more tables based on a related column between them, giving us a complete view of our data.
 
-Now before we dive into the details, remember that joins in SQL are not a one-size-fits-all solution. As you'll see, there are various types of joins available. While the basic concept of combining tables is pretty simple to grasp, becoming expert in joins comes down to understanding which kind of join to use in different scenarios to achieve the exact results you need.
+Now before we dive into the details, remember that joins in SQL are not a one-size-fits-all solution. As you'll see, there are various types of joins available. While the basic concept of combining tables is pretty simple to grasp, becoming expert in joins comes down to understanding which kind of join to use in different scenarios to achieve the exact results you need. and this is one of the very important topics for the SQL interviews as well as your daily job if your job is to deal with SQL.
 
-and this is one of the very important topics for the SQL interviews as well
+let's first create two simple tables and get some understanding of what data we have in those 2 tables. Imagine we have a table called **Employees** which stores information about the employees, their hire date and the department id they belong to, and another table called **Departments** which tells us department and the location of the department.
 
-To understand this better, let's first create two simple tables. Imagine we have a table called **Products** which stores information about the items we sell, and another table called **Categories** which tells us what type of product each item belongs to.
+Here's how our **Employees** and **Departments** table look:
+```sql
+-- DDL (Data Definition Language)
 
-Here's how our **Products** table might look:
+-- Drop tables if they already exist to ensure a clean slate
+-- Order matters for dropping: drop tables with foreign keys first.
+DROP TABLE IF EXISTS employees;
+DROP TABLE IF EXISTS departments;
+
+-- 1. Create Departments Table
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(50) UNIQUE NOT NULL,
+    location VARCHAR(50)
+);
+
+-- 2. Create Employees Table
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(100) NOT NULL,
+    department_id INT, -- This column will be the foreign key
+    hire_date DATE
+);
+
+
+-- DML (Data Manipulation Language)
+
+-- Insert data into the Departments table
+INSERT INTO departments (department_id, department_name, location) VALUES
+(101, 'Human Resources', 'Building A'),
+(102, 'Engineering', 'Building B'),
+(103, 'Sales', 'Building C'),
+(104, 'Marketing', 'Building C'),
+(105, 'Research', 'Building D'),       -- No employees assigned to this department
+(106, 'Customer Support', 'Building A'); -- No employees assigned to this department
+
+-- Insert data into the Employees table with Indian names
+INSERT INTO employees (employee_id, employee_name, department_id, hire_date) VALUES
+(1, 'Aisha Sharma', 101, '2020-01-15'),
+(2, 'Bharat Kumar', 102, '2021-03-20'),
+(3, 'Chitra Singh', 102, '2022-06-10'),
+(4, 'Deepak Patel', 103, '2019-11-01'),
+(5, 'Esha Gupta', 104, '2023-08-25'),
+(6, 'Farhan Khan', NULL, '2024-01-05'), -- Employee with no assigned department
+(7, 'Geeta Devi', 999, '2023-02-14'), -- Employee with a department_id that does not exist
+(8, 'Harish Rao', 101, '2021-09-30');
+```
+
+let's first create two simple tables and get some good understanding of what data we have in those 2 tables. Imagine we have a table called **Products** which stores information about the items or products we sell, and another table called **Categories** which tells us what type of product each item belongs to.
+
+Here's how our **Products** and **Categories** table look:
 
 ```sql
+-- Drop tables if they exist to ensure a clean slate
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS categories;
 
--- Create products table (postgreSQL)
+-- Create categories table
+CREATE TABLE categories (
+    category_id SERIAL PRIMARY KEY,
+    category_name VARCHAR(50) UNIQUE NOT NULL,
+    is_active_category BOOLEAN DEFAULT TRUE -- New column added here
+);
 
+-- Create products table
 CREATE TABLE products (
     product_id INTEGER PRIMARY KEY,
     product_name VARCHAR(255),
@@ -36,13 +89,23 @@ CREATE TABLE products (
     category_id INTEGER REFERENCES categories(category_id)
 );
 
+-- Insert sample data into Categories
+INSERT INTO categories (category_id, category_name, is_active_category) VALUES
+(1, 'Electronics', TRUE),
+(2, 'Accessories', TRUE),
+(3, 'Books', TRUE),
+(4, 'Furniture', FALSE),      -- A category with no matching products, but is "active" (conceptually inactive, but for demonstration, let's say it's just not assigned products)
+(5, 'Discontinued Line', FALSE); -- A clearly inactive/discontinued category with no products
 
-
--- Create categories table
-CREATE TABLE categories (
-    category_id SERIAL PRIMARY KEY,
-    category_name VARCHAR(50) UNIQUE NOT NULL
-);
+-- Insert sample data into Products
+INSERT INTO products (product_id, product_name, description, price, stock_quantity, created_at, category_id) VALUES
+(1, 'Laptop', 'Powerful laptop for everyday use', 1200.00, 50, '2023-01-15', 1),
+(2, 'Mouse', 'Ergonomic wireless mouse', 25.00, 200, '2023-02-01', 2),
+(3, 'Keyboard', 'Mechanical gaming keyboard', 75.00, 150, '2023-02-10', 2),
+(4, 'Tablet', '10-inch portable tablet', 300.00, 80, '2023-03-01', 1),
+(5, 'Smartphone', 'Latest model smartphone', 800.00, 120, '2023-04-05', 1),
+(6, 'Monitor', '27-inch 4K display', 450.00, 70, '2023-05-20', NULL), -- Product with no category
+(7, 'Software Suite', 'Productivity software package', 199.99, 100, '2023-06-01', 6); -- Product with a non-existent category_id
 ```
 
 1. INNER JOIN (The Common Ground)
