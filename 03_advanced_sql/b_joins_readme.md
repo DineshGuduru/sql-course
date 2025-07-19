@@ -34,7 +34,6 @@ CREATE TABLE categories (
 CREATE TABLE products (
     product_id INTEGER PRIMARY KEY,
     product_name VARCHAR(255),
-    description VARCHAR(1000),
     price DECIMAL,
     stock_quantity INTEGER,
     created_at DATE,
@@ -43,21 +42,20 @@ CREATE TABLE products (
 
 -- Insert sample data into Categories
 INSERT INTO categories (category_id, category_name, is_active_category) VALUES
-(1, 'Electronics', TRUE),
-(2, 'Accessories', TRUE),
-(3, 'Books', TRUE),
-(4, 'Furniture', FALSE),      -- A category with no matching products, but is "active" (conceptually inactive, but for demonstration, let's say it's just not assigned products)
-(5, 'Discontinued Line', FALSE); -- A clearly inactive/discontinued category with no products
+(1, 'Accessories', TRUE),
+(2, 'Laptops', TRUE),
+(3, 'Wearables', TRUE),
+(4, 'Mobile', TRUE),
+(5, 'Entertainment', FALSE);
 
 -- Insert sample data into Products
-INSERT INTO products (product_id, product_name, description, price, stock_quantity, created_at, category_id) VALUES
-(1, 'Laptop', 'Powerful laptop for everyday use', 1200.00, 50, '2023-01-15', 1),
-(2, 'Mouse', 'Ergonomic wireless mouse', 25.00, 200, '2023-02-01', 2),
-(3, 'Keyboard', 'Mechanical gaming keyboard', 75.00, 150, '2023-02-10', 2),
-(4, 'Tablet', '10-inch portable tablet', 300.00, 80, '2023-03-01', 1),
-(5, 'Smartphone', 'Latest model smartphone', 800.00, 120, '2023-04-05', 1),
-(6, 'Monitor', '27-inch 4K display', 450.00, 70, '2023-05-20', NULL), -- Product with no category
-(7, 'Software Suite', 'Productivity software package', 199.99, 100, '2023-06-01', 6); -- Product with a non-existent category_id
+INSERT INTO products (product_id, product_name, price, stock_quantity, created_at, category_id) VALUES
+(1, 'iPhone 15', 1200.00, 50, '2023-01-15', 4),
+(2, 'MacBookPro 16', 25.00, 200, '2023-02-01', 2),
+(3, 'AirPods Pro 3rd Gen', 75.00, 150, '2023-02-10', 1),
+(4, 'Apple Watch Series 9', 300.00, 80, '2023-03-01', 3),
+(5, 'Apple AirTag', 800.00, 120, '2023-04-05', 7),
+(6, 'Apple HomePod', 450.00, 70, '2023-05-20', 7);
 ```
 
 1. INNER JOIN (The Common Ground)
