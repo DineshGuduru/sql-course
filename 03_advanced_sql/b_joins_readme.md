@@ -21,8 +21,6 @@ The most basic ones are Inner Join, Left Join, Right Join and Full Join..
 
 In this video, we'll focus on what I call the 'Big Four' basic join types: 
 
-INNER JOIN: This is arguably the most common and intuitive join. An INNER JOIN returns only the rows where there's a match in both tables based on your specified join condition. Think of it as finding the common ground between two datasets.
-
 LEFT JOIN (or LEFT OUTER JOIN): A LEFT JOIN returns all the rows from the left table (the first table mentioned in your FROM clause) and only the matching rows from the right table. If there's no match in the right table, it will return NULL values for the right table's columns. This is incredibly useful when you want to see everything from one table and any related information from another.
 
 RIGHT JOIN (or RIGHT OUTER JOIN): As you might guess, the RIGHT JOIN is the inverse of the LEFT JOIN. It returns all the rows from the right table and only the matching rows from the left table. Again, NULL values will appear for non-matching columns from the left table. While less frequently used than LEFT JOIN (because you can often achieve the same result by simply swapping your tables and using a LEFT JOIN), it's important to understand its functionality.
@@ -37,7 +35,29 @@ we'll also explore the advanced joins like LEFT ANTI JOIN, RIGHT ANTI JOIN, and 
 
 While the basic concept of combining tables is relatively simple to grasp, becoming proficient in joins depends on understanding which type of join to use in different scenarios to achieve the exact results you need. This is a crucial topic for SQL interviews, as well as for your daily work if your job involves SQL.
 
-let's first create two simple tables and get some good understanding of what data we have in those 2 tables. Imagine we have a table called **Products** which stores information about the items or products we sell, and another table called **Categories** which tells us what type of product each item belongs to.
+Let's start with the default and the most basic join, called Inner join
+
+INNER JOIN: This is arguably the most common and intuitive join. An INNER JOIN returns only the rows where there's a match in both tables based on your specified join condition. Think of it as finding the common ground between two datasets.
+
+Let's first understand the data -  Imagine we have a table called **Products** which stores information about the items or products we sell, and another table called **Categories** which tells us what type of product each item belongs to.
+
+The products table has 6 products, and they have the corresponding category_id for those products.
+The categories table has 5 different categories, If we look at the category_id in the products table, the category id's are 4, 2, 1, 3 and 7 - and in the categories table, the categories are 1-5
+
+So from the products table, the category 7 is not present in the categories table and the category 5 from the categories table doesn't have any product in the products table. Let's keep this in mind throughout the rest of the video.
+
+If we do an inner join between these tables, we have all the columns from the first table and then all the columns from the second table. Our join key is going to be the category_id, the category id for the first row will be looked upon in the second table and if there is a match found then the rows from the first table and the second table will be merged together forming a full joined row that has all the columns from the first table and the second table
+
+Then similar lookup for the second row will be performed and the rows will be merged similar to the first row , and same happens for the 3rd and the forth row
+
+Now when at the fifth row, the category_id is 7 and is only present in products table and not present in the categories table .. in this case as this is an inner join nothing will be done for the 5th row, i.e., the fifth row will not be included in the join result.. similarly for the 6th row as well
+
+Now moving to the categories table, the category id 1,2,3,4 are already mart of the joined rows and the last row which is category_id 5 is not part of the result because there is no matching entry for category 5 in the products table. and this is exactly how the inner join is going to work in SQL
+
+Now let's replicate all of this in a real database.
+
+
+let's first create two simple tables and get some good understanding of what data we have in those 2 tables.
 
 I will be attaching the link to all the queries I am using in this video in the video description.
 
