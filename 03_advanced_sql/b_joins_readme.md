@@ -27,7 +27,7 @@ RIGHT JOIN (or RIGHT OUTER JOIN): As you might guess, the RIGHT JOIN is the inve
 
 FULL JOIN (or FULL OUTER JOIN): A FULL JOIN returns all rows when there is a match in one of the tables. This means it combines the results of both LEFT JOIN and RIGHT JOIN. If a row in the left table doesn't have a match in the right table, it will still be included, with NULLs for the right table's columns. Similarly, if a row in the right table doesn't have a match in the left, it's included with NULLs for the left table's columns. Use a FULL JOIN when you want to see everything from both tables, regardless of whether a match exists.
 
-These four- INNER, LEFT, RIGHT, and FULL JOIN- are your foundational tools for combining data in SQL. 
+These four- INNER, LEFT, RIGHT, and FULL JOIN- are very basic joins that everyone should know in SQL. 
 
 In the next couple of videos, we'll go through other important join types like SELF JOIN, NATURAL JOIN, and CROSS JOIN
 
@@ -39,20 +39,20 @@ Let's start with the default and the most basic join, called Inner join
 
 INNER JOIN: This is arguably the most common and intuitive join. An INNER JOIN returns only the rows where there's a match in both tables based on your specified join condition. Think of it as finding the common ground between two datasets.
 
-Let's first understand the data -  Imagine we have a table called **Products** which stores information about the items or products we sell, and another table called **Categories** which tells us what type of product each item belongs to.
+Let's first understand the data -  Imagine we have a table called **Products** which stores information about the items or products we sell, and another table called **Categories** which tells us what category each product belongs to.
 
 The products table has 6 products, and they have the corresponding category_id for those products.
 The categories table has 5 different categories, If we look at the category_id in the products table, the category id's are 4, 2, 1, 3 and 7 - and in the categories table, the categories are 1-5
 
 So from the products table, the category 7 is not present in the categories table and the category 5 from the categories table doesn't have any product in the products table. Let's keep this in mind throughout the rest of the video.
 
-If we do an inner join between these tables, we have all the columns from the first table and then all the columns from the second table. Our join key is going to be the category_id, the category id for the first row will be looked upon in the second table and if there is a match found then the rows from the first table and the second table will be merged together forming a full joined row that has all the columns from the first table and the second table
+If we do an inner join between these tables, we get all the columns from the first table and then all the columns from the second table. Our join key is going to be the category_id(which should be present in both the tables), the category id for the first row, which is 4 in this case will be looked upon in the second table and if there is a match found then the rows from the first table and the second table will be merged together forming a full joined row that has all the columns from the first table and corresponding matching row in the second table
 
 Then similar lookup for the second row will be performed and the rows will be merged similar to the first row , and same happens for the 3rd and the forth row
 
 Now when at the fifth row, the category_id is 7 and is only present in products table and not present in the categories table .. in this case as this is an inner join nothing will be done for the 5th row, i.e., the fifth row will not be included in the join result.. similarly for the 6th row as well
 
-Now moving to the categories table, the category id 1,2,3,4 are already mart of the joined rows and the last row which is category_id 5 is not part of the result because there is no matching entry for category 5 in the products table. and this is exactly how the inner join is going to work in SQL
+Now moving to the categories table, the category id 1,2,3,4 are already part of the joined rows and the last row which is category_id 5 is not part of the result because there is no matching entry for category 5 in the products table. and this is exactly how the inner join is going to work in SQL. Only the matching records based on the joining key will be part of the joines result
 
 Now let's replicate all of this in a real database.
 
