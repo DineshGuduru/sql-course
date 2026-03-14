@@ -30,26 +30,13 @@
 
 ### 1. Introduction and Course Overview
 
-Hello everyone
+SQL is actually incredibly simple to read, but knowing how to apply it to real-world problems is where almost every beginner gets stuck. Today, we are going to fix that.
 
-My name is Dinesh
+Hi Everyone, I'm Dinesh, a Data Engineer at Google. By the end of this SQL tutorial, you are going to know exactly how to write the queries needed to handle 90% of the database tasks you'll ever face in the real world.
 
-In this video, I am going to teach you everything you need to know to get started with SQL.
+It's going to be a long video because we have a lot of ground to cover. We'll start with what SQL is and why it's important, and then spend the majority of our time going over the exact syntax and concepts you'll use day-to-day.
 
-I am going to assume that you are completely new to SQL other than knowing it’s a computer language that’s used to query data that’s present in a database.
-
-This video is going to cover everything that you need to know about SQL in order to do about 90% of the stuff that you'll ever need to do with SQL.
-
-It's going to be a long video because I have quite a bit to cover. I'm going to start by talking about what SQL is and why it's important for you. Then, for the majority of this video, I'm going to go over everything that you need to know about SQL - all of the syntax, all of the language, and everything that you're going to use when you're using SQL in your day-to-day life.
-
-This is going to be the beginner course where we will start from the most important and very basic concepts of SQL which I believe are required to get started with SQL and get comfortable writing the queries on your own.
-
-SQL is very simple to understand, use, and learn. But the complex part of it is the different things you can do with it. That makes it difficult and hard to master.
-
-That's why I've included a list of exercises in the description. I have a GitHub repo that'll have a bunch of exercises with their solutions and the results so that you can work through those exercises after watching this video to get a better understanding of how SQL works and how to use it.
-
-Also, I'm going to be creating additional videos relating to topics that are more difficult to understand as we go through this. So in the coming weeks and months, I'm going to have additional videos going over the advanced topics of SQL. 
-Let me know in the comments down below if any topic is confusing from this video so that I can make sure to dedicate extra time and create a video to make those easier to understand for you. So without any further ado, let's get started.
+I’ll also be dropping more advanced SQL videos in the coming weeks, so let me know in the comments if any topic trips you up and I will make sure to cover it next. Without further ado, let's get started.
 
 ---
 
