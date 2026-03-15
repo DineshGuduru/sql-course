@@ -557,3 +557,5 @@ This command will check if the 'products' table exists. If it does, it will drop
 Remember, DROP TABLE is a destructive operation. Use it wisely and always back up your data before making significant changes to your database.
 
 ---
+
+We have covered all the basics that are required for SQL in this video, In the upcoming videos in this series I will talk about more advanced SQL concepts. So stay tuned and see you in the next one.
