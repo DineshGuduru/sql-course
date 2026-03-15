@@ -34,7 +34,7 @@ SQL is actually incredibly simple to read, but knowing how to apply it to real-w
 
 Hi Everyone, I'm Dinesh, a Data Engineer at Google. By the end of this SQL tutorial, you are going to know exactly how to write the queries needed to handle 90% of the database tasks you'll ever face in the real world.
 
-It's going to be a long video because we have a lot of ground to cover. We'll start with what SQL is and why it's important, and then spend the majority of our time going over the exact syntax and concepts you'll use day-to-day.
+It's going to be a long video because we have a lot of ground to cover. We'll start with what SQL is and why it's important, and then spend the majority of our time going over the exact syntax and concepts you'll use day-to-day.  
 
 I’ll also be dropping more advanced SQL videos in the coming weeks, so let me know in the comments if any topic trips you up and I will make sure to cover it next. Without further ado, let's get started.
 
