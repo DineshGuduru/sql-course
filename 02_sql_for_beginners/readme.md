@@ -101,7 +101,8 @@ DML - Data Manipulation Language
   
 DQL - Data Query Language
 * DQL commands are used to retrieve data from the database. The most common DQL command is `SELECT`.
- DCL - Data Control Language
+
+DCL - Data Control Language
 * DCL commands are used to control access to the database. They grant or revoke permissions to users
 * Commands like `GRANT.., REVOKE...` will come under DCL commands
   
