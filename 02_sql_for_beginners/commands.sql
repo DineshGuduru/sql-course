@@ -14,12 +14,12 @@ DROP DATABASE IF EXISTS test;
 
 -- Create Table with specific Columns
 CREATE TABLE products (
-    product_id PRIMARY KEY,
-    product_name VARCHAR(255) NOT NULL,
+    product_id INTEGER,
+    product_name VARCHAR(255),
     description TEXT,
     price DECIMAL(10, 2),
-    stock_quantity INTEGER DEFAULT 0,
-    created_at DATE DEFAULT CURRENT_DATE
+    stock_quantity INTEGER,
+    created_at DATE
 );
 
 -- Add new Column to the Table
@@ -35,7 +35,7 @@ ALTER TABLE products ALTER COLUMN price TYPE DECIMAL(12, 2);
 ALTER TABLE products RENAME TO products_temp;
 ALTER TABLE products_temp RENAME TO products;
 
--- =-- Remove Column from the table
+-- Remove Column from the table
 ALTER TABLE products DROP COLUMN IF EXISTS category;
 
 -- Re-adding category for the following INSERT examples
