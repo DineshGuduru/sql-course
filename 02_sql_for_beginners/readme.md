@@ -91,6 +91,8 @@ I will be using the Postgres database throughout this course and pgAdmin for wri
 
 Let's first discuss about the types of SQL commands, the SQL commands are broadly classified into the 5 categories. I will explain this in theory and we will be exploring all the queries in detail and practice corresponding examples as we progress through the video
 
+After going through the all other concepts, we will categorise real world examples into these types before the end of this series.
+
 DDL - Data Definition Language
 * DDL commands are all about defining the structure of your database. They're used to create, modify, or delete database objects like tables, indexes, and views.
 * Commands like `CREATE TABLE.., ALTER TABLE..., DROP TABLE...` will come under DDL
