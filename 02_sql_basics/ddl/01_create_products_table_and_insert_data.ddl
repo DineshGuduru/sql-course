@@ -50,14 +50,14 @@ INSERT INTO products (product_id, product_name, description, price, stock_quanti
 (29, 'Insta360 ONE X2', '360 Camera, 5.7K', 450.00, 65, '2023-11-23', 'Digital Cameras'),
 (30, 'Olympus OM-D E-M10 Mark IV', 'Mirrorless, Micro Four Thirds', 700.00, 70, '2023-11-24', 'Digital Cameras'),
 -- Books
-(31, 'The Hitchhiker\'s Guide to the Galaxy', 'Sci-fi comedy classic', 15.99, 150, '2023-11-25', 'Books'),
-(32, 'Pride and Prejudice', 'Jane Austen\'s romance', 12.50, 120, '2023-11-26', 'Books'),
+(31, 'The Hitchhikers Guide to the Galaxy', 'Sci-fi comedy classic', 15.99, 150, '2023-11-25', 'Books'),
+(32, 'Pride and Prejudice', 'Jane Austens romance', 12.50, 120, '2023-11-26', 'Books'),
 (33, 'The Lord of the Rings', 'Epic fantasy trilogy', 40.00, 80, '2023-11-27', 'Books'),
-(34, 'Programming in Python', 'Beginner\'s guide', 25.00, 90, '2023-11-28', 'Books'),
+(34, 'Programming in Python', 'Beginners guide', 25.00, 90, '2023-11-28', 'Books'),
 (35, 'Data Science Handbook', 'Comprehensive reference', 35.00, 70, '2023-11-29', 'Books'),
 (36, 'Sapiens', 'A Brief History of Humankind', 20.00, 100, '2023-11-30', 'Books'),
 (37, '1984', 'Dystopian novel', 18.00, 110, '2023-12-01', 'Books'),
-(38, 'The Alchemist', 'Inspirational fable', 125, '2023-12-02', 'Books'),
+(38, 'The Alchemist', 'Inspirational fable', 125, 70, '2023-12-02', 'Books'),
 (39, 'Atomic Habits', 'Tiny Changes, Remarkable Results', 22.00, 95, '2023-12-03', 'Books'),
 (40, 'The Silent Patient', 'Psychological thriller', 28.00, 85, '2023-12-04', 'Books'),
 -- Smart Watches
@@ -102,7 +102,7 @@ INSERT INTO products (product_id, product_name, description, price, stock_quanti
 (76, 'God of War (2018)', 'Action-adventure', 50.00, 70, '2024-01-09', 'Games'),
 (77, 'Horizon Zero Dawn', 'Action RPG, post-apocalyptic', 40.00, 60, '2024-01-10', 'Games'),
 (78, 'Ghost of Tsushima', 'Samurai action-adventure', 60.00, 50, '2024-01-11', 'Games'),
-(79, 'Marvel\'s Spider-Man', 'Superhero action', 40.00, 70, '2024-01-12', 'Games'),
+(79, 'Marvels Spider-Man', 'Superhero action', 40.00, 70, '2024-01-12', 'Games'),
 (80, 'Hades', 'Roguelike dungeon crawler', 25.00, 80, '2024-01-13', 'Games'),
 -- Continue with other categories (e.g., headphones, monitors, etc.)
 (81, 'Wireless Headphones - Sony WH-1000XM4', 'Noise-cancelling, premium sound', 350.00, 40, '2024-01-14', 'Headphones'),
