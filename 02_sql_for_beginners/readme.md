@@ -116,26 +116,23 @@ TCL - Transaction Control Language
 
 ### 7. Create a new test Database
 
-Let's start writing some sql commands from creating a database 
+Let's start writing some sql commands starting with creating a database 
 
-We need to create a database first before creating tables and loading data, because we don't actually have any databases in our server that we've created yet 
+We need to create a database first before creating tables and loading data, The database that you see here "postgres" is the default database that gets created. But I want my own database to be created for storing the data related to my company, In that case we can create an another databsase for our usecase. Some companies uses different databases in different environments, like development, testing, production have their own seperate databases isolating one from another.
 
-To begin with, let's create a database called test, for that you need to write `CREATE DATABASE` command and the command would be `CREATE DATABASE` followed by the name of the database, which is `test` in this case.
+There are multiple ways to create a database. For example we can create from the UI here..
+
+Another way is to use sql query to create a database 
+
+let's create a database called test, the command would be `CREATE DATABASE` followed by the name of the database, which is `test` in this case.
 
 `CREATE DATABASE test;`
 
-And then inside pgadmin there are two different ways that you can run a command 
-
-There's this run icon on the top here that just executes absolutely everything inside of this file 
-over here or it'll execute whatever you highlight so if you want to just execute a few commands you can highlight them and then click this run  in order to execute them 
-
-or there's the second option which is this run with the number 1 and then I'll just execute whatever statement your cursor is inside of
-
-so if we just click on this icon right here we'll create a database called test and you can notice the output here stating that the database test is created, you may now refresh your databases and see the new database that is already created. if we open that up you see that we have an empty test database with no tables or anything else inside of it 
+if we just click on this icon right here we'll create a database called test and you can notice the output here stating that the database test is created, you may now refresh your databases and see the new database that is already created. if we open that up you see that we have an empty test database with no tables or anything else inside of it 
 
 For running any queries in this database, you need to open a worksheet or an editor for this database and write queries
 
-and that's exactly what we want since we created database to use that database for storing our database obkects or tables
+and that's exactly what we want since we created database to use that database for storing our database objects or tables
 
 ---
 
