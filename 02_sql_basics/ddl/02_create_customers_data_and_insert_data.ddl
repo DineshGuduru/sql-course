@@ -19,7 +19,7 @@ CREATE TABLE customers (
 
 -- INSERT statements (Data Manipulation Language) for the Customers table
 
-INSERT INTO Customers (customer_id, first_name, last_name, email, phone, address, city, state, zip_code, country) VALUES
+INSERT INTO customers (customer_id, first_name, last_name, email, phone, address, city, state, zip_code, country) VALUES
 (101, 'Aarav', 'Sharma', 'aarav.sharma@example.com', '91-9876543210', '101 MG Road', 'Bangalore', 'Karnataka', '560001', 'India'),
 (102, 'Diya', 'Patel', 'diya.patel@example.com', '91-9988776655', '202 Linking Road', 'Mumbai', 'Maharashtra', '400001', 'India'),
 (103, 'Aryan', 'Kumar', 'aryan.kumar@example.com', '91-9898989898', '303 Park Street', 'Kolkata', 'West Bengal', '700001', 'India'),
@@ -46,7 +46,7 @@ INSERT INTO Customers (customer_id, first_name, last_name, email, phone, address
 (124, 'Kavya', 'Raman', 'kavya.raman@example.com', '91-7679017679', '2424 Nungambakkam', 'Chennai', 'Tamil Nadu', '600034', 'India'),
 (125, 'Dhruv', 'Dubey', 'dhruv.dubey@example.com', '91-7567907567', '2525 Road No 10', 'Hyderabad', 'Telangana', '500038', 'India'),
 (126, 'Sakshi', 'Rawat', 'sakshi.rawat@example.com', '91-7456797456', '2626 Karol Bagh', 'Delhi', 'Delhi', '110005', 'India'),
-(127, 'Mohit', 'Sharma2', 'mohit.sharma2@example.com', '91-7345677345', '2727 Deccan Gymkhana', 'Pune', 'Maharashtra', '411004', 'India'),
-(128, 'Shivani', 'Singh2', 'shivani.singh2@example.com', '91-7234567234', '2828 Road No 2', 'Hyderabad', 'Telangana', '500034', 'India'),
+(127, 'Mohit', 'Sharma', 'mohit.sharma2@example.com', '91-7345677345', '2727 Deccan Gymkhana', 'Pune', 'Maharashtra', '411004', 'India'),
+(128, 'Shivani', 'Singh', 'shivani.singh2@example.com', '91-7234567234', '2828 Road No 2', 'Hyderabad', 'Telangana', '500034', 'India'),
 (129, 'Akash', 'Chauhan', 'akash.chauhan@example.com', '91-7123457123', '2929 Aminabad', 'Lucknow', 'Uttar Pradesh', '226018', 'India'),
 (130, 'Sneha', 'Mishra', 'sneha.mishra@example.com', '91-7012347012', '3030 Vijay Nagar', 'Indore', 'Madhya Pradesh', '452001', 'India');

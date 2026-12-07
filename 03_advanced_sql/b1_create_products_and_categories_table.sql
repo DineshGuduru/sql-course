@@ -13,10 +13,10 @@ CREATE TABLE categories (
 
 CREATE TABLE products (
     product_id INTEGER PRIMARY KEY,
-    product_name VARCHAR(255),
+    product_name VARCHAR(255) NOT NULL,
     description VARCHAR(1000),
-    price DECIMAL,
-    stock_quantity INTEGER,
+    price DECIMAL(10, 2) NOT NULL,
+    stock_quantity INTEGER NOT NULL,
     created_at DATE,
     category_id INTEGER REFERENCES categories(category_id)
 );
@@ -78,7 +78,7 @@ INSERT INTO products (product_id, product_name, description, price, stock_quanti
 (35, 'Data Science Handbook', 'Comprehensive reference', 35.00, 70, '2023-11-29', (SELECT category_id FROM categories WHERE category_name = 'Books')),
 (36, 'Sapiens', 'A Brief History of Humankind', 20.00, 100, '2023-11-30', (SELECT category_id FROM categories WHERE category_name = 'Books')),
 (37, '1984', 'Dystopian novel', 18.00, 110, '2023-12-01', (SELECT category_id FROM categories WHERE category_name = 'Books')),
-(38, 'The Alchemist', 'Inspirational fable', 125, '2023-12-02', (SELECT category_id FROM categories WHERE category_name = 'Books')),
+(38, 'The Alchemist', 'Inspirational fable', 14.99, 70, '2023-12-02', (SELECT category_id FROM categories WHERE category_name = 'Books')),
 (39, 'Atomic Habits', 'Tiny Changes, Remarkable Results', 22.00, 95, '2023-12-03', (SELECT category_id FROM categories WHERE category_name = 'Books')),
 (40, 'The Silent Patient', 'Psychological thriller', 28.00, 85, '2023-12-04', (SELECT category_id FROM categories WHERE category_name = 'Books')),
 -- Smart Watches

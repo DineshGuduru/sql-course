@@ -1,3 +1,21 @@
-# pycharm files
-.idea
-idea/*
+# IDE / Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local Docker / PostgreSQL persistent volumes & secrets
+.env
+pg_data/
+pgadmin_data/
+ny_taxi_postgres_data/
+
+# Logs and temporary SQL exports
+*.log
+*.dump
+*.backup
+*.csv
