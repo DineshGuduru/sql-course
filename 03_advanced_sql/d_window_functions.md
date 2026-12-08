@@ -1,7 +1,7 @@
 # SQL Window Functions — Complete Deep Dive (PostgreSQL)
 
 > **Companion SQL Script:** [`d1_window_functions.sql`](./d1_window_functions.sql)
-> **Requires:** [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql)
+> **Requires:** [`setup/01_novamart_full_setup.sql`](../setup/01_novamart_full_setup.sql)
 
 If there is **one** topic that separates beginner SQL from Data Engineer / Senior Analyst / FAANG interview SQL, it is **Window Functions**. Once the mental model clicks, queries that used to require painful self-joins and nested subqueries become effortless, readable, and fast.
 
@@ -94,7 +94,7 @@ ORDER BY cat.category_name, p.price DESC;
 
 ## 4. Ranking Functions: `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`
 
-Suppose the **Games** category in `bamazon` has tied prices (`70, 60, 60, 60, 50, 50, 40, 40, 40, 25`). Look at how all four ranking functions behave on ties:
+Suppose the **Games** category in `novamart` has tied prices (`70, 60, 60, 60, 50, 50, 40, 40, 40, 25`). Look at how all four ranking functions behave on ties:
 
 | `product_name` | `price` | `ROW_NUMBER()` | `RANK()` | `DENSE_RANK()` | `NTILE(4)` |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -274,7 +274,7 @@ All 5 are written and verified inside [`d1_window_functions.sql`](./d1_window_fu
 1. **Top-N per Group:** Top 3 most expensive products (or highest-revenue products) inside every category (`CTE + DENSE_RANK()`).
 2. **Deduplication (Latest Record per Entity):** Grab each customer's **most recent** order (`ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC, order_id DESC) = 1`).
 3. **Time Between Events:** Days elapsed since each customer's *previous* order (`order_date - LAG(order_date) OVER (...)`).
-4. **Running Total & Pareto (80/20) Revenue Share:** Identify the top categories driving 80% of cumulative `bamazon` revenue.
+4. **Running Total & Pareto (80/20) Revenue Share:** Identify the top categories driving 80% of cumulative `novamart` revenue.
 5. **Consecutive Streaks (Gaps & Islands):** Detect consecutive active purchasing months per customer using the classic `month_index - ROW_NUMBER()` island trick!
 
 ---

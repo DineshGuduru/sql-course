@@ -128,7 +128,7 @@ When filtering the **right** table in a `LEFT JOIN`:
 ## 4. Anti-Joins (Finding Missing Data)
 
 ```sql
--- Find customers who have NEVER placed an order (bamazon)
+-- Find customers who have NEVER placed an order (novamart)
 SELECT c.customer_id, c.first_name, c.last_name, c.city
 FROM customers c
 LEFT JOIN orders o ON c.customer_id = o.customer_id
@@ -174,7 +174,7 @@ LIMIT 15;
 - **`SELF JOIN`:** Joins a table to itself using two distinct aliases:
 
 ```sql
--- Employee -> Manager lookup on `bamazon.employees`
+-- Employee -> Manager lookup on `novamart.employees`
 SELECT
     e.employee_id,
     e.first_name || ' ' || e.last_name AS employee_name,

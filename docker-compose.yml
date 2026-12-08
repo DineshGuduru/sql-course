@@ -23,17 +23,17 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-root}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-root}
-      POSTGRES_DB: ${POSTGRES_DB:-bamazon}
+      POSTGRES_DB: ${POSTGRES_DB:-novamart}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
-      # Automatically seeds the complete `bamazon` database on first boot!
-      - ./setup/01_bamazon_full_setup.sql:/docker-entrypoint-initdb.d/01_bamazon_full_setup.sql:ro
+      # Automatically seeds the complete `novamart` database on first boot!
+      - ./setup/01_novamart_full_setup.sql:/docker-entrypoint-initdb.d/01_novamart_full_setup.sql:ro
     networks:
       - pg-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-root} -d ${POSTGRES_DB:-bamazon}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-root} -d ${POSTGRES_DB:-novamart}"]
       interval: 5s
       timeout: 5s
       retries: 10

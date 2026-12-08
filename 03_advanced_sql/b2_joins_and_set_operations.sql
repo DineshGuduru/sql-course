@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Module 08: SQL Joins & Set Operations (PostgreSQL 16 Verified)
 -- Video: https://www.youtube.com/watch?v=UqG_I8PJruc
--- Requires: setup/01_bamazon_full_setup.sql loaded in `public`
+-- Requires: setup/01_novamart_full_setup.sql loaded in `public`
 -- =============================================================================
 
 -- =============================================================================
@@ -97,7 +97,7 @@ FROM demo_products p
 CROSS JOIN demo_categories c;
 
 -- =============================================================================
--- PART B: REAL-WORLD MULTI-TABLE JOINS ON `bamazon`
+-- PART B: REAL-WORLD MULTI-TABLE JOINS ON `novamart`
 -- =============================================================================
 
 -- 9. 5-table e-commerce order invoice join

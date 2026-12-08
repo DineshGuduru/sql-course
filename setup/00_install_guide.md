@@ -2,7 +2,7 @@
 
 > **Choose ONE option below.** Every query in this repository runs identically on **PostgreSQL 14, 15, and 16+** on macOS, Windows, and Linux.
 
-| Option | Best For | Time | Auto-loads `bamazon`? |
+| Option | Best For | Time | Auto-loads `novamart`? |
 | --- | --- | --- | --- |
 | **Option A: Docker Compose** *(Recommended)* | Fastest zero-config setup across Mac, Windows & Linux | ~2 min | **Yes (automatic!)** |
 | **Option B: Docker CLI (Step-by-Step)** | Learning Docker networking & volumes (matches [YouTube video](https://www.youtube.com/watch?v=ra3XURyg3W0)) | ~5 min | Manual SQL run |
@@ -27,7 +27,7 @@ docker compose up -d
 docker compose ps
 ```
 
-When `pgdb` starts for the first time, it automatically creates the **`bamazon`** database and runs [`01_bamazon_full_setup.sql`](./01_bamazon_full_setup.sql) to populate all 7 tables.
+When `pgdb` starts for the first time, it automatically creates the **`novamart`** database and runs [`01_novamart_full_setup.sql`](./01_novamart_full_setup.sql) to populate all 7 tables.
 
 ### Connecting pgAdmin 4 to PostgreSQL (Docker)
 
@@ -44,7 +44,7 @@ When `pgdb` starts for the first time, it automatically creates the **`bamazon`*
    - **Maintenance database:** `postgres`
    - **Username:** `root`
    - **Password:** `root` *(check **Save password** for local convenience)*
-6. Click **Save**. Expand **Servers → pgdb → Databases → bamazon → Schemas → public → Tables** to confirm all 7 tables appear.
+6. Click **Save**. Expand **Servers → pgdb → Databases → novamart → Schemas → public → Tables** to confirm all 7 tables appear.
 
 ### Useful Docker Compose Commands
 
@@ -56,7 +56,7 @@ docker compose down
 docker compose logs -f pgdb
 
 # Open an interactive psql terminal directly inside the container
-docker exec -it pgdb psql -U root -d bamazon
+docker exec -it pgdb psql -U root -d novamart
 
 # Full factory reset (DELETES stored data and re-runs seed script on next `up`)
 docker compose down -v
@@ -79,7 +79,7 @@ docker run -d \
   --name pgdb \
   -e POSTGRES_USER=root \
   -e POSTGRES_PASSWORD=root \
-  -e POSTGRES_DB=bamazon \
+  -e POSTGRES_DB=novamart \
   -v pg_data:/var/lib/postgresql/data \
   -p 5432:5432 \
   --network pg-network \
@@ -142,11 +142,11 @@ brew install --cask pgadmin4
 
 ---
 
-## Loading the `bamazon` Database Manually (Options B, C, D)
+## Loading the `novamart` Database Manually (Options B, C, D)
 
-1. In **pgAdmin 4**, right-click **Databases** → **Create → Database...**, name it `bamazon`, click **Save**.
-2. Right-click **`bamazon`** → **Query Tool**.
-3. Click the **Open File** folder icon, select [`setup/01_bamazon_full_setup.sql`](./01_bamazon_full_setup.sql), and press **F5** (or click the **▶ Execute script** button).
+1. In **pgAdmin 4**, right-click **Databases** → **Create → Database...**, name it `novamart`, click **Save**.
+2. Right-click **`novamart`** → **Query Tool**.
+3. Click the **Open File** folder icon, select [`setup/01_novamart_full_setup.sql`](./01_novamart_full_setup.sql), and press **F5** (or click the **▶ Execute script** button).
 4. Verify the bottom **Data Output** pane shows all 7 tables:
 
 | Table | Rows |
@@ -161,8 +161,8 @@ brew install --cask pgadmin4
 
 *Or via command line (`psql`):*
 ```bash
-psql -U postgres -c "CREATE DATABASE bamazon;"
-psql -U postgres -d bamazon -f setup/01_bamazon_full_setup.sql
+psql -U postgres -c "CREATE DATABASE novamart;"
+psql -U postgres -d novamart -f setup/01_novamart_full_setup.sql
 ```
 
 ---
@@ -171,7 +171,7 @@ psql -U postgres -d bamazon -f setup/01_bamazon_full_setup.sql
 
 - **Run ONE query from a large file:** Highlight the exact query you want to run, then click **▶ Execute script** (`F5`). If nothing is highlighted, pgAdmin 4 runs the *entire* file!
 - **Refresh Object Explorer:** After running `CREATE` / `ALTER` / `DROP`, right-click **Databases** or **Tables** → **Refresh (`F5`)** to see updated objects.
-- **Check active database:** Always inspect the tab title (e.g., `bamazon/root@pgdb`) to confirm your query is running against **`bamazon`**, not the default `postgres` database.
+- **Check active database:** Always inspect the tab title (e.g., `novamart/root@pgdb`) to confirm your query is running against **`novamart`**, not the default `postgres` database.
 - **Cannot drop a database?** PostgreSQL blocks `DROP DATABASE` while any Query Tool tab is connected to it (`SQL state: 55006`). Close open tabs for that database or disconnect it first, then run `DROP DATABASE` from a Query Tool connected to `postgres`.
 
 ---
@@ -182,5 +182,5 @@ psql -U postgres -d bamazon -f setup/01_bamazon_full_setup.sql
 | --- | --- | --- |
 | `port 5432 already allocated` | Local Postgres is already running on port 5432 | Change `POSTGRES_PORT=5433` in `.env` or stop local Postgres |
 | `could not connect to server: localhost` in Docker pgAdmin | Inside the `pgadmin` container, `localhost` means *itself* | Set **Host name/address** to `pgdb` (not `localhost`) |
-| `relation "products" does not exist` | Query Tool is connected to `postgres` instead of `bamazon` | Right-click `bamazon` → **Query Tool** and re-run |
+| `relation "products" does not exist` | Query Tool is connected to `postgres` instead of `novamart` | Right-click `novamart` → **Query Tool** and re-run |
 | `database is being accessed by other users` | An active tab/connection is open on that DB | Close tabs on that DB, right-click DB → **Disconnect**, or run `DROP DATABASE test_db WITH (FORCE);` (Postgres 13+) |
