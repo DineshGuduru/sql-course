@@ -6,12 +6,12 @@ DROP TABLE IF EXISTS products;
 
 CREATE TABLE products (
     product_id INTEGER PRIMARY KEY,
-    product_name VARCHAR(255),
+    product_name VARCHAR(255) NOT NULL,
     description VARCHAR(1000),
-    price DECIMAL,
-    stock_quantity INTEGER,
+    price DECIMAL(10, 2) NOT NULL,
+    stock_quantity INTEGER NOT NULL,
     created_at DATE,
-    category VARCHAR(50) -- Added Category column
+    category VARCHAR(50) -- Flat category column (normalized into `categories` table in Module 7)
 );
 
 
@@ -57,7 +57,7 @@ INSERT INTO products (product_id, product_name, description, price, stock_quanti
 (35, 'Data Science Handbook', 'Comprehensive reference', 35.00, 70, '2023-11-29', 'Books'),
 (36, 'Sapiens', 'A Brief History of Humankind', 20.00, 100, '2023-11-30', 'Books'),
 (37, '1984', 'Dystopian novel', 18.00, 110, '2023-12-01', 'Books'),
-(38, 'The Alchemist', 'Inspirational fable', 125, 70, '2023-12-02', 'Books'),
+(38, 'The Alchemist', 'Inspirational fable', 14.99, 70, '2023-12-02', 'Books'),
 (39, 'Atomic Habits', 'Tiny Changes, Remarkable Results', 22.00, 95, '2023-12-03', 'Books'),
 (40, 'The Silent Patient', 'Psychological thriller', 28.00, 85, '2023-12-04', 'Books'),
 -- Smart Watches

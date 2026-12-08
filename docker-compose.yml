@@ -1,0 +1,64 @@
+# =============================================================================
+# Local PostgreSQL 16 + pgAdmin 4 Stack (macOS / Windows / Linux)
+# Companion to Dinesh Guduru's Complete SQL Zero-to-Hero Tutorial
+#
+# Quick Start:
+#   docker compose up -d
+#   Open http://localhost:8080  (admin@admin.com / root)
+#   Add Server in pgAdmin 4:
+#     Host name/address : pgdb
+#     Port              : 5432
+#     Username          : root
+#     Password          : root
+#
+# Stop (keeps data):   docker compose down
+# Reset completely:    docker compose down -v
+# =============================================================================
+
+services:
+  pgdb:
+    image: postgres:16
+    container_name: pgdb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-root}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-root}
+      POSTGRES_DB: ${POSTGRES_DB:-bamazon}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      # Automatically seeds the complete `bamazon` database on first boot!
+      - ./setup/01_bamazon_full_setup.sql:/docker-entrypoint-initdb.d/01_bamazon_full_setup.sql:ro
+    networks:
+      - pg-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-root} -d ${POSTGRES_DB:-bamazon}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    restart: unless-stopped
+    depends_on:
+      pgdb:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@admin.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-root}
+    ports:
+      - "${PGADMIN_PORT:-8080}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - pg-network
+
+volumes:
+  pg_data:
+  pgadmin_data:
+
+networks:
+  pg-network:
+    driver: bridge

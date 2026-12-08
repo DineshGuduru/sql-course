@@ -1,10 +1,23 @@
--- Create a Database called test 
-CREATE DATABASE test;
+-- =============================================================================
+-- Module 2.1: Creating & Dropping Databases (PostgreSQL)
+-- Run this while connected to the default `postgres` maintenance database.
+-- =============================================================================
 
--- DROP Database : Deletes all the database objects(tables, views) as well 
-DROP DATABASE test;
+-- 1. Create a temporary practice database called test_db
+CREATE DATABASE test_db;
 
--- Create Database for e-commerce platform called bamazon 
+-- 2. Drop the practice database
+--    WARNING: Permanently deletes ALL schemas, tables, views, and data inside!
+--    Note: PostgreSQL blocks DROP DATABASE if another session is connected to it
+--    (SQL state 55006). Close any open Query Tool tabs on test_db first, or on
+--    PostgreSQL 13+ append `WITH (FORCE)` in local dev environments.
+DROP DATABASE IF EXISTS test_db;
 
-CREATE DATABASE bamazon; -- We create our tables inside this database
+-- Optional (PostgreSQL 13+, local dev only): force-close active connections first
+-- DROP DATABASE IF EXISTS test_db WITH (FORCE);
 
+-- 3. Create our main e-commerce course database called `bamazon`
+CREATE DATABASE bamazon;
+
+-- Next step: In pgAdmin 4, right-click `Databases` -> Refresh (F5),
+-- then right-click `bamazon` -> Query Tool so all table commands target `bamazon`.

@@ -1,100 +1,194 @@
-[0:00] The Hook & Recap
+# SQL Subqueries, `EXISTS`, CTEs & Recursive Queries
 
-In our previous videos in this SQL series, We covered the essential beginner to intermediate concepts, seen how to combine tables using Joins, and learned how to protect our data using Constraints.
+> **Companion SQL Script:** [`c1_subqueries_and_ctes.sql`](./c1_subqueries_and_ctes.sql)
+> **Requires:** [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql)
 
-But what happens when a standard query isn't enough? What if you need to use the result of one query to filter or calculate data in another? Today, we are going to solve that."
+What happens when a single `SELECT` isn't enough — when you need the **result of one query** to filter, compute, or build another? That's where **Subqueries** and **Common Table Expressions (CTEs)** shine.
 
-[0:25] The Intro
+---
 
-"Hi everyone, I'm Dinesh, a Data Engineer at Google. In this video, we are going to discuss one of the most important concepts for writing advanced, real-world database queries: Subqueries.
+## 1. What Is a Subquery?
 
-We are going to cover, what a subquery is, the three main places you can use them, and how to write them from scratch. So, Let’s jump right in.
+A **subquery** (inner query) is a `SELECT` nested inside another query (outer query).
 
-[0:50] Section 1: What is a Subquery?
-[Visual Cue: Show a simple graphic of a big box labeled "Outer Query" with a smaller box inside labeled "Inner Query"]
+```
+┌─────────────────────────── OUTER QUERY ───────────────────────────┐
+│  SELECT product_name, price FROM products                         │
+│  WHERE price > (                                                  │
+│      ┌───────────────────── INNER QUERY ─────────────────────┐    │
+│      │  SELECT AVG(price) FROM products   -- evaluated first │    │
+│      └───────────────────────────────────────────────────────┘    │
+│  );                                                               │
+└───────────────────────────────────────────────────────────────────┘
+```
 
-"Simply put, a subquery is just a query nested inside another query. You can think of it as a two-step process.
+**Why never hardcode the average?** Databases are alive. If new flagship products are added tomorrow, `WHERE price > 687` goes stale immediately — a subquery computes the true live average every time it runs.
 
-The database runs the inner query first, grabs those results, and then hands them over to the outer query to finish the job. We use subqueries when we need to compare our data against a dynamically calculated value, rather than a hard-coded number.
+---
 
-Let's look at the three most common places you will write subqueries: the WHERE clause, the FROM clause, and the SELECT clause."
+## 2. The 3 Core Places to Use Subqueries
 
-[1:30] Section 2: The WHERE Clause Subquery (The Most Common)
-[Visual Cue: Screen share of pgAdmin or your SQL editor]
+### 2.1 `WHERE` Clause (Scalar & Multi-Row)
+```sql
+-- Scalar subquery: products priced above the catalog average
+SELECT product_name, price
+FROM products
+WHERE price > (SELECT AVG(price) FROM products)
+ORDER BY price DESC;
 
-The most common place you will use a subquery is in the WHERE clause. It’s perfect for filtering data based on an unknown value.
-
-Imagine we have a Products table, and your boss asks: 'Which products are priced higher than our average product price?' >
-Now, you might be wondering, 'Why don't I just run a quick query to find the average, see that it's 50 dollars, and then just type WHERE price > 50?'
-
-Here is the reality of working with databases: they are alive. Data is constantly changing. If tomorrow someone adds a new premium product that costs a thousand dollars, 
-the true average is going to shoot up. If you hardcoded the number 50 into your query, your report is now completely wrong.
-
-Instead, we use a subquery.
-
-[Type out the query on screen]
-
-SQL
-SELECT product_name, price 
-FROM Products 
-WHERE price > (
-    SELECT AVG(price) 
-    FROM Products
+-- Multi-row subquery with IN: customers who have at least one Delivered order
+SELECT customer_id, first_name, last_name
+FROM customers
+WHERE customer_id IN (
+    SELECT DISTINCT customer_id
+    FROM orders
+    WHERE status = 'Delivered'
 );
-"Notice the parentheses. The database calculates the average price first—let's say it's fifty dollars. It then essentially replaces that entire subquery with the number 50, and returns all products where the price is greater than 50. It’s that simple."
-By writing it this way, the database calculates the exact average at the precise millisecond you run the query. It essentially replaces the subquery with whatever the true average is at that moment. 
-This guarantees your query is always 100% accurate, no matter how much the data changes over time.
-[3:15] Section 3: The FROM Clause Subquery (Derived Tables)
-[Visual Cue: Clear the previous query, start fresh]
+```
 
-"Next, let's look at using a subquery in the FROM clause. When you do this, the result of your subquery acts like a temporary table that you can query against. This is often called a 'Derived Table.'
+### 2.2 `FROM` Clause (Derived Tables — **Alias Required!**)
+Ideal for **aggregating an aggregation** (e.g., max total revenue across categories):
 
-This is incredibly useful when you need to perform an aggregation, and then do another aggregation on top of those results.
-
-Let's say we want to find the maximum total sales across all our product categories."
-
-[Type out the query on screen]
-
-SQL
-SELECT MAX(total_category_sales)
+```sql
+SELECT MAX(category_revenue) AS highest_category_revenue
 FROM (
-    SELECT category_id, SUM(sales) as total_category_sales
-    FROM Sales
-    GROUP BY category_id
-) AS category_summary;
-"One strict rule here: whenever you use a subquery in the FROM clause, you must give it an alias—like category_summary here—so the outer query knows what to call this temporary table."
+    SELECT
+        p.category_id,
+        SUM(ROUND(oi.quantity * oi.unit_price * (1 - oi.discount_pct / 100.0), 2)) AS category_revenue
+    FROM order_items oi
+    JOIN orders   o ON oi.order_id   = o.order_id
+    JOIN products p ON oi.product_id = p.product_id
+    WHERE o.status <> 'Cancelled'
+    GROUP BY p.category_id
+) AS category_summary;  -- PostgreSQL REQUIRES an alias here!
+```
 
-[5:00] Section 4: The SELECT Clause Subquery (Inline Views)
-[Visual Cue: Highlight a specific column in the results pane]
+### 2.3 `SELECT` Clause (Scalar Inline Subquery)
+Attaches a single comparison value beside every row:
 
-"The third way is placing a subquery right inside your SELECT statement. You use this when you want to return a single, standalone value as a column right next to your regular row data.
+```sql
+SELECT
+    first_name || ' ' || last_name AS employee_name,
+    department,
+    salary,
+    (SELECT ROUND(AVG(salary), 2) FROM employees) AS company_avg_salary,
+    salary - (SELECT ROUND(AVG(salary), 2) FROM employees) AS diff_from_avg
+FROM employees
+ORDER BY salary DESC;
+```
 
-For example, if we want to show every employee's salary right next to the average salary of the entire company, we can do this:"
+---
 
-[Type out the query on screen]
+## 3. Correlated Subqueries & `EXISTS`
 
-SQL
-SELECT 
-    employee_name, 
-    salary, 
-    (SELECT AVG(salary) FROM Employees) AS company_avg_salary
-FROM Employees;
-"This subquery runs independently and just attaches that single average value to every single row in our output. It is great for building quick comparison reports."
+A **non-correlated** subquery executes once independently. A **correlated** subquery references a column from the outer query (conceptually evaluated per outer row):
 
-[6:45] Section 5: The Pro Tip (Correlated Subqueries vs. Normal Subqueries)
-[Visual Cue: Text overlay: "Pro Tip: Correlated Subqueries"]
+```sql
+-- Products priced higher than THEIR OWN category's average
+SELECT p.product_name, cat.category_name, p.price
+FROM products p
+JOIN categories cat ON p.category_id = cat.category_id
+WHERE p.price > (
+    SELECT AVG(p2.price)
+    FROM products p2
+    WHERE p2.category_id = p.category_id
+)
+ORDER BY cat.category_name, p.price DESC;
+```
 
-"Before we wrap up, I want to introduce a slightly more advanced concept you'll face in data engineering: the Correlated Subquery.
+### The Famous `NOT IN` + `NULL` Trap!
+If a subquery inside `NOT IN (...)` returns **even a single `NULL`**, the entire `NOT IN` evaluates to `UNKNOWN` and returns **0 rows**!
+- Always prefer **`NOT EXISTS`** (short-circuits cleanly AND handles `NULL` safely!):
 
-So far, the inner queries we’ve written can run completely independently of the outer query. But a correlated subquery relies on the outer query for its values. It essentially forces the subquery to execute row by row, once for every single row returned by the outer query.
+```sql
+-- Safe: Employees who are NOT managers of anyone
+SELECT e.employee_id, e.first_name, e.last_name
+FROM employees e
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM employees sub
+    WHERE sub.manager_id = e.employee_id
+)
+ORDER BY e.employee_id;
+```
 
-While powerful, they can be very slow on large datasets, so as a best practice, always check if you can achieve the same result using a JOIN before defaulting to a correlated subquery."
+---
 
-[8:00] Outro & Call to Action
-[Visual Cue: Switch back to full camera view]
+## 4. Common Table Expressions (`WITH` CTEs)
 
-"Subqueries completely unlock what you can do with SQL, moving you from simply reading data to actively analyzing it.
+Deeply nested subqueries read inside-out and quickly become unreadable. **CTEs** flatten multi-step transformations into a clean, top-to-bottom pipeline:
 
-Like everything we've covered in this series, watching me do it is easy, but writing it yourself is how it actually sticks. I have updated the GitHub repo linked in the description with a new set of exercises specifically focused on subqueries. Go pull that down and test your skills.
+```sql
+WITH delivered_revenue AS (
+    SELECT
+        o.customer_id,
+        COUNT(DISTINCT o.order_id) AS order_count,
+        SUM(o.total_amount)        AS lifetime_spend
+    FROM orders o
+    WHERE o.status = 'Delivered'
+    GROUP BY o.customer_id
+),
+spend_benchmark AS (
+    SELECT AVG(lifetime_spend) AS avg_clv
+    FROM delivered_revenue
+)
+SELECT
+    c.first_name || ' ' || c.last_name AS customer_name,
+    c.city,
+    dr.order_count,
+    dr.lifetime_spend,
+    ROUND(sb.avg_clv, 2) AS avg_customer_clv
+FROM delivered_revenue dr
+CROSS JOIN spend_benchmark sb
+JOIN customers c ON dr.customer_id = c.customer_id
+WHERE dr.lifetime_spend > sb.avg_clv
+ORDER BY dr.lifetime_spend DESC;
+```
 
-let me know in the comments if you have any questions. I'll see you in the next one!"
+### When to Choose What?
+- **Quick single-value lookup in `WHERE`:** Scalar subquery is crisp.
+- **2+ transformation steps, reused intermediate result, or interview clarity:** Always use **CTEs**!
+- **Existence checks (especially negative checks):** **`EXISTS` / `NOT EXISTS`**.
+
+---
+
+## 5. Recursive CTEs (`WITH RECURSIVE`)
+
+Walk hierarchical or tree-structured data (org charts, nested categories, bills of materials) using two parts joined by `UNION ALL`:
+1. **Anchor member** (base case — e.g., the CEO with `manager_id IS NULL`)
+2. **Recursive member** (joins back to the CTE until no new rows match)
+
+```sql
+WITH RECURSIVE org_chart AS (
+    -- 1. Anchor: CEO at depth 1
+    SELECT
+        employee_id,
+        first_name || ' ' || last_name AS employee_name,
+        job_title,
+        manager_id,
+        1 AS org_level,
+        (first_name || ' ' || last_name)::TEXT AS reporting_path
+    FROM employees
+    WHERE manager_id IS NULL
+
+    UNION ALL
+
+    -- 2. Recursive step: direct reports of current level
+    SELECT
+        e.employee_id,
+        e.first_name || ' ' || e.last_name,
+        e.job_title,
+        e.manager_id,
+        oc.org_level + 1,
+        oc.reporting_path || ' -> ' || e.first_name || ' ' || e.last_name
+    FROM employees e
+    JOIN org_chart oc ON e.manager_id = oc.employee_id
+)
+SELECT org_level, employee_name, job_title, reporting_path
+FROM org_chart
+ORDER BY org_level, reporting_path;
+```
+
+---
+
+**Next Up:** [`d_window_functions.md`](./d_window_functions.md) — Window Functions Deep Dive (`OVER`, `PARTITION BY`, `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`/`LEAD`, Window Frames)!
