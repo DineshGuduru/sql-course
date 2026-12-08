@@ -1,7 +1,7 @@
 # SQL Subqueries, `EXISTS`, CTEs & Recursive Queries
 
 > **Companion SQL Script:** [`c1_subqueries_and_ctes.sql`](./c1_subqueries_and_ctes.sql)
-> **Requires:** [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql)
+> **Requires:** [`setup/01_novamart_full_setup.sql`](../setup/01_novamart_full_setup.sql)
 
 What happens when a single `SELECT` isn't enough — when you need the **result of one query** to filter, compute, or build another? That's where **Subqueries** and **Common Table Expressions (CTEs)** shine.
 

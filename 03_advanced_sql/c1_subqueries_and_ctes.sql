@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Module 09: Subqueries, EXISTS, CTEs & Recursive CTEs (PostgreSQL 16 Verified)
--- Requires: setup/01_bamazon_full_setup.sql loaded in `public`
+-- Requires: setup/01_novamart_full_setup.sql loaded in `public`
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 # SQL for Beginners — Complete Study Guide (PostgreSQL + pgAdmin 4)
 
 > **Companion SQL Script:** [`commands.sql`](./commands.sql) | **Next Guide:** [`02_nulls_functions_and_case_readme.md`](./02_nulls_functions_and_case_readme.md)
-> **Full Database Setup:** [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql)
+> **Full Database Setup:** [`setup/01_novamart_full_setup.sql`](../setup/01_novamart_full_setup.sql)
 
 ## Table of Contents
 
@@ -13,7 +13,7 @@
 6. [The 5 Types of SQL Commands](#6-the-5-types-of-sql-commands)
 7. [Create a Test Database](#7-create-a-test-database)
 8. [Drop a Database](#8-drop-a-database)
-9. [Create the `bamazon` Database](#9-create-the-bamazon-database)
+9. [Create the `novamart` Database](#9-create-the-novamart-database)
 10. [Creating Your First Table (`products`) & Data Types](#10-creating-your-first-table-products--data-types)
 11. [Load Data (`INSERT INTO`)](#11-load-data-insert-into)
 12. [Add & Modify Table Columns (`ALTER TABLE`)](#12-add--modify-table-columns-alter-table)
@@ -68,7 +68,7 @@ If you have ever used Excel or Google Sheets, you already understand relational 
 
 | Spreadsheet Concept | PostgreSQL Concept | Example |
 | --- | --- | --- |
-| Workbook file | **Database** | `bamazon` |
+| Workbook file | **Database** | `novamart` |
 | Folder of tabs | **Schema** | `public` |
 | Sheet tab | **Table** | `products`, `customers`, `orders` |
 | Column (`A, B, C...`) | **Column / Attribute** | `product_name`, `price`, `stock_quantity` |
@@ -80,7 +80,7 @@ For a full conceptual overview (data, DBMS, SQL vs. NoSQL), see [`01_database_fu
 
 ### 5. Install PostgreSQL & pgAdmin 4
 
-We use **PostgreSQL 16** and **pgAdmin 4** throughout this course. Choose either Docker (1 command, auto-loads `bamazon`) or native installers:
+We use **PostgreSQL 16** and **pgAdmin 4** throughout this course. Choose either Docker (1 command, auto-loads `novamart`) or native installers:
 
 - **Full Step-by-Step Guide (Docker Compose, Docker CLI, macOS, Windows):** [`setup/00_install_guide.md`](../setup/00_install_guide.md)
 - **Video (Docker on Mac):** [Install PostgreSQL and pgAdmin using Docker in Mac](https://www.youtube.com/watch?v=ra3XURyg3W0)
@@ -129,13 +129,13 @@ DROP DATABASE IF EXISTS test_db;
 
 ---
 
-### 9. Create the `bamazon` Database
+### 9. Create the `novamart` Database
 
 ```sql
-CREATE DATABASE bamazon;
+CREATE DATABASE novamart;
 ```
 
-Refresh **Databases** in Object Explorer, then **right-click `bamazon` → Query Tool**. Confirm the tab header reads `bamazon/root@pgdb` before creating tables!
+Refresh **Databases** in Object Explorer, then **right-click `novamart` → Query Tool**. Confirm the tab header reads `novamart/root@pgdb` before creating tables!
 
 ---
 
@@ -197,7 +197,7 @@ VALUES
     (3, 'Pixel Buds', 'Active Noise Cancelling', 199.00, 100, '2023-10-28');
 ```
 
-To load the full **100-product flat table** used in P3–P4, run [`02_sql_basics/ddl/01_create_products_table_and_insert_data.ddl`](../02_sql_basics/ddl/01_create_products_table_and_insert_data.ddl). For the complete **7-table normalized database**, run [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql).
+To load the full **100-product flat table** used in P3–P4, run [`02_sql_basics/ddl/01_create_products_table_and_insert_data.ddl`](../02_sql_basics/ddl/01_create_products_table_and_insert_data.ddl). For the complete **7-table normalized database**, run [`setup/01_novamart_full_setup.sql`](../setup/01_novamart_full_setup.sql).
 
 ---
 

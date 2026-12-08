@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Module 11: Production SQL — Views, Materialized Views, Indexes,
 --            EXPLAIN ANALYZE, Transactions (TCL), DCL, JSONB, UDFs & Triggers
--- Database: `bamazon` (PostgreSQL 16 Verified)
+-- Database: `novamart` (PostgreSQL 16 Verified)
 -- =============================================================================
 
 -- =============================================================================
@@ -136,18 +136,18 @@ SELECT product_id, product_name, price, stock_quantity FROM products WHERE produ
 --    Creates a read-only role, grants least-privilege access, then cleans up.
 -- =============================================================================
 
-DROP ROLE IF EXISTS bamazon_readonly_demo;
-CREATE ROLE bamazon_readonly_demo NOLOGIN;
+DROP ROLE IF EXISTS novamart_readonly_demo;
+CREATE ROLE novamart_readonly_demo NOLOGIN;
 
-GRANT CONNECT ON DATABASE bamazon TO bamazon_readonly_demo;
-GRANT USAGE   ON SCHEMA public    TO bamazon_readonly_demo;
-GRANT SELECT  ON products, categories, v_order_details TO bamazon_readonly_demo;
+GRANT CONNECT ON DATABASE novamart TO novamart_readonly_demo;
+GRANT USAGE   ON SCHEMA public    TO novamart_readonly_demo;
+GRANT SELECT  ON products, categories, v_order_details TO novamart_readonly_demo;
 
 -- Clean up demo privileges & role
-REVOKE ALL PRIVILEGES ON products, categories, v_order_details FROM bamazon_readonly_demo;
-REVOKE USAGE   ON SCHEMA public    FROM bamazon_readonly_demo;
-REVOKE CONNECT ON DATABASE bamazon FROM bamazon_readonly_demo;
-DROP ROLE bamazon_readonly_demo;
+REVOKE ALL PRIVILEGES ON products, categories, v_order_details FROM novamart_readonly_demo;
+REVOKE USAGE   ON SCHEMA public    FROM novamart_readonly_demo;
+REVOKE CONNECT ON DATABASE novamart FROM novamart_readonly_demo;
+DROP ROLE novamart_readonly_demo;
 
 -- =============================================================================
 -- 5. MODERN POSTGRESQL: QUERYING `JSONB` DATA (`product_reviews.metadata`)

@@ -1,7 +1,7 @@
-# 30 Graded SQL Practice Exercises (`bamazon`)
+# 30 Graded SQL Practice Exercises (`novamart`)
 
 > **Verified Solutions:** [`solutions.sql`](./solutions.sql) *(Try every problem before peeking!)*
-> **Setup Required:** Load [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql) into `bamazon`.
+> **Setup Required:** Load [`setup/01_novamart_full_setup.sql`](../setup/01_novamart_full_setup.sql) into `novamart`.
 
 ---
 

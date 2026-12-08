@@ -1,4 +1,4 @@
-# SQL Zero to Hero — Complete PostgreSQL Course (`bamazon`)
+# SQL Zero to Hero — Complete PostgreSQL Course (`novamart`)
 
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%20%7C%2015%20%7C%2016-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![pgAdmin 4](https://img.shields.io/badge/IDE-pgAdmin%204-2C5AA0)](https://www.pgadmin.org/)
@@ -7,7 +7,7 @@
 
 The official companion repository for **Dinesh Guduru's Complete SQL Tutorial (Zero to Hero)** on YouTube ([@dinesh-guduru](https://www.youtube.com/@dinesh-guduru)). Every single SQL script, dataset, constraint test, window function pattern, capstone solution, and practice exercise in this repo is **tested end-to-end on PostgreSQL 16**.
 
-> Whether you are a complete beginner opening a database for the first time, a college student, a Data Analyst, Software Engineer, or preparing for FAANG/Data Engineering SQL interviews — this repo gives you a realistic 7-table e-commerce database (**`bamazon`**), one-command Docker setup, deep study guides, **30 graded exercises**, and **10 real-world capstone analytics challenges**.
+> Whether you are a complete beginner opening a database for the first time, a college student, a Data Analyst, Software Engineer, or preparing for FAANG/Data Engineering SQL interviews — this repo gives you a realistic 7-table e-commerce database (**`novamart`**), one-command Docker setup, deep study guides, **30 graded exercises**, and **10 real-world capstone analytics challenges**.
 
 ---
 
@@ -20,7 +20,7 @@ The official companion repository for **Dinesh Guduru's Complete SQL Tutorial (Z
 git clone https://github.com/DineshGuduru/sql-course.git
 cd sql-course
 
-# 2. Start PostgreSQL 16 + pgAdmin 4 (auto-loads the full `bamazon` database!)
+# 2. Start PostgreSQL 16 + pgAdmin 4 (auto-loads the full `novamart` database!)
 docker compose up -d
 ```
 
@@ -49,9 +49,9 @@ Open **http://localhost:8080** in your browser:
 
 ---
 
-## The `bamazon` E-Commerce Database Schema
+## The `novamart` E-Commerce Database Schema
 
-Loaded automatically by Docker (or manually via [`setup/01_bamazon_full_setup.sql`](./setup/01_bamazon_full_setup.sql)): **7 interrelated tables, 790 verified rows**, mathematically exact order totals, natural price ties (for ranking demos), intentional `NULL` phone/comment entries, 1 empty category, 4 zero-order customers, and 5 dead-stock items.
+Loaded automatically by Docker (or manually via [`setup/01_novamart_full_setup.sql`](./setup/01_novamart_full_setup.sql)): **7 interrelated tables, 790 verified rows**, mathematically exact order totals, natural price ties (for ranking demos), intentional `NULL` phone/comment entries, 1 empty category, 4 zero-order customers, and 5 dead-stock items.
 
 ```mermaid
 erDiagram
@@ -135,7 +135,7 @@ sql-course/
 ├── .env.example                    # Local credential template
 ├── setup/
 │   ├── 00_install_guide.md         # Docker Compose, Docker CLI, macOS & Windows setup
-│   └── 01_bamazon_full_setup.sql   # Master idempotent 7-table seed script (790 rows)
+│   └── 01_novamart_full_setup.sql   # Master idempotent 7-table seed script (790 rows)
 ├── 01_database_fundamentals/       # Data, DB vs DBMS, RDBMS vs NoSQL, CRUD, 5 SQL families
 ├── 02_sql_basics/ddl/              # Standalone starter DDLs (create DB, products, customers)
 ├── 02_sql_for_beginners/           # Beginner guide, commands.sql, NULLs, functions & CASE WHEN

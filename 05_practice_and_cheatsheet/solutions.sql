@@ -1,5 +1,5 @@
 -- =============================================================================
--- Verified Solutions for All 30 SQL Practice Exercises (`bamazon` / Postgres 16)
+-- Verified Solutions for All 30 SQL Practice Exercises (`novamart` / Postgres 16)
 -- Companion questions: 05_practice_and_cheatsheet/exercises.md
 -- =============================================================================
 

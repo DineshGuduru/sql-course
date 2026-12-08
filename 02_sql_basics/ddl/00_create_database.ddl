@@ -16,8 +16,8 @@ DROP DATABASE IF EXISTS test_db;
 -- Optional (PostgreSQL 13+, local dev only): force-close active connections first
 -- DROP DATABASE IF EXISTS test_db WITH (FORCE);
 
--- 3. Create our main e-commerce course database called `bamazon`
-CREATE DATABASE bamazon;
+-- 3. Create our main e-commerce course database called `novamart`
+CREATE DATABASE novamart;
 
 -- Next step: In pgAdmin 4, right-click `Databases` -> Refresh (F5),
--- then right-click `bamazon` -> Query Tool so all table commands target `bamazon`.
+-- then right-click `novamart` -> Query Tool so all table commands target `novamart`.

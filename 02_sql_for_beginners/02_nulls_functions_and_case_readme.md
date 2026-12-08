@@ -1,7 +1,7 @@
 # Module 05 — `NULL` Handling, Built-In Functions & `CASE WHEN`
 
 > **Companion SQL Script:** [`02_nulls_functions_and_case.sql`](./02_nulls_functions_and_case.sql)
-> **Requires:** [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql)
+> **Requires:** [`setup/01_novamart_full_setup.sql`](../setup/01_novamart_full_setup.sql)
 
 Once you know `SELECT` and `WHERE`, these four tools are what turn raw database columns into clean, analytics-ready reports.
 

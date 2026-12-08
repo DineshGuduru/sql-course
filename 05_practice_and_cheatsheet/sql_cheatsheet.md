@@ -112,7 +112,7 @@ func() OVER (
 
 | Error | Likely Cause | Fix |
 | --- | --- | --- |
-| `relation "products" does not exist` (`42P01`) | Connected to `postgres` instead of `bamazon` | Open Query Tool on `bamazon` |
+| `relation "products" does not exist` (`42P01`) | Connected to `postgres` instead of `novamart` | Open Query Tool on `novamart` |
 | `database is being accessed by other users` (`55006`) | Active tab connected to DB being dropped | Close tab / disconnect or use `WITH (FORCE)` |
 | `column "x" must appear in the GROUP BY clause` (`42803`) | Non-aggregated column missing from `GROUP BY` | Add column to `GROUP BY` or aggregate it |
 | `window functions are not allowed in WHERE` (`42P20`) | Filtering on `ROW_NUMBER()` inside `WHERE` | Move window function into a CTE, filter outside |

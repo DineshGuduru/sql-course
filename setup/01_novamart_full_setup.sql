@@ -1,12 +1,12 @@
 -- =============================================================================
--- BAMAZON — Complete E-Commerce Database Setup (PostgreSQL 14 / 15 / 16+)
+-- NOVAMART — Complete E-Commerce Database Setup (PostgreSQL 14 / 15 / 16+)
 -- Companion repository: https://github.com/DineshGuduru/sql-course
 -- Author: Dinesh Guduru (@dinesh-guduru)
 -- =============================================================================
--- Run this script INSIDE the `bamazon` database:
+-- Run this script INSIDE the `novamart` database:
 --   1. Create database (if not already created):
---        CREATE DATABASE bamazon;
---   2. Connect to `bamazon` in pgAdmin 4 (or via `psql -d bamazon -f setup/01_bamazon_full_setup.sql`)
+--        CREATE DATABASE novamart;
+--   2. Connect to `novamart` in pgAdmin 4 (or via `psql -d novamart -f setup/01_novamart_full_setup.sql`)
 --   3. Execute this entire script. It is 100% idempotent (safe to re-run).
 --
 -- Tables created:
@@ -284,21 +284,21 @@ INSERT INTO customers (customer_id, first_name, last_name, email, phone, address
 
 -- Seed: employees (15 rows; 4-level management hierarchy)
 INSERT INTO employees (employee_id, first_name, last_name, email, department, job_title, salary, hire_date, manager_id) VALUES
-(1, 'Rajesh', 'Kulkarni', 'rajesh.kulkarni@bamazon.in', 'Executive', 'Chief Executive Officer', 260000.00, '2020-01-15', NULL),
-(2, 'Meera', 'Subramanian', 'meera.subramanian@bamazon.in', 'Engineering', 'VP of Engineering', 195000.00, '2020-03-01', 1),
-(3, 'Arjun', 'Malhotra', 'arjun.malhotra@bamazon.in', 'Data', 'VP of Data', 195000.00, '2020-04-10', 1),
-(4, 'Kavitha', 'Deshmukh', 'kavitha.deshmukh@bamazon.in', 'Sales', 'VP of Sales', 185000.00, '2020-06-01', 1),
-(5, 'Suresh', 'Babu', 'suresh.babu@bamazon.in', 'Engineering', 'Engineering Manager', 150000.00, '2021-01-12', 2),
-(6, 'Divya', 'Krishnan', 'divya.krishnan@bamazon.in', 'Data', 'Data Engineering Manager', 152000.00, '2021-02-20', 3),
-(7, 'Nikhil', 'Chatterjee', 'nikhil.chatterjee@bamazon.in', 'Sales', 'Regional Sales Manager', 130000.00, '2021-05-05', 4),
-(8, 'Pooja', 'Hegde', 'pooja.hegde@bamazon.in', 'Operations', 'Operations Manager', 125000.00, '2021-07-18', 1),
-(9, 'Karthik', 'Venkatesh', 'karthik.venkatesh@bamazon.in', 'Engineering', 'Senior Software Engineer', 120000.00, '2022-01-10', 5),
-(10, 'Swathi', 'Ramesh', 'swathi.ramesh@bamazon.in', 'Engineering', 'Software Engineer', 98000.00, '2022-08-15', 5),
-(11, 'Dinesh', 'Varma', 'dinesh.varma@bamazon.in', 'Data', 'Senior Data Engineer', 135000.00, '2021-11-01', 6),
-(12, 'Harsha', 'Vardhan', 'harsha.vardhan@bamazon.in', 'Data', 'Data Engineer', 115000.00, '2022-06-14', 6),
-(13, 'Anjali', 'Menon', 'anjali.menon@bamazon.in', 'Data', 'Data Analyst', 115000.00, '2023-01-09', 6),
-(14, 'Pranav', 'Saxena', 'pranav.saxena@bamazon.in', 'Sales', 'Account Executive', 88000.00, '2022-09-01', 7),
-(15, 'Ritika', 'Bansal', 'ritika.bansal@bamazon.in', 'Sales', 'Account Executive', 88000.00, '2023-03-15', 7);
+(1, 'Rajesh', 'Kulkarni', 'rajesh.kulkarni@novamart.in', 'Executive', 'Chief Executive Officer', 260000.00, '2020-01-15', NULL),
+(2, 'Meera', 'Subramanian', 'meera.subramanian@novamart.in', 'Engineering', 'VP of Engineering', 195000.00, '2020-03-01', 1),
+(3, 'Arjun', 'Malhotra', 'arjun.malhotra@novamart.in', 'Data', 'VP of Data', 195000.00, '2020-04-10', 1),
+(4, 'Kavitha', 'Deshmukh', 'kavitha.deshmukh@novamart.in', 'Sales', 'VP of Sales', 185000.00, '2020-06-01', 1),
+(5, 'Suresh', 'Babu', 'suresh.babu@novamart.in', 'Engineering', 'Engineering Manager', 150000.00, '2021-01-12', 2),
+(6, 'Divya', 'Krishnan', 'divya.krishnan@novamart.in', 'Data', 'Data Engineering Manager', 152000.00, '2021-02-20', 3),
+(7, 'Nikhil', 'Chatterjee', 'nikhil.chatterjee@novamart.in', 'Sales', 'Regional Sales Manager', 130000.00, '2021-05-05', 4),
+(8, 'Pooja', 'Hegde', 'pooja.hegde@novamart.in', 'Operations', 'Operations Manager', 125000.00, '2021-07-18', 1),
+(9, 'Karthik', 'Venkatesh', 'karthik.venkatesh@novamart.in', 'Engineering', 'Senior Software Engineer', 120000.00, '2022-01-10', 5),
+(10, 'Swathi', 'Ramesh', 'swathi.ramesh@novamart.in', 'Engineering', 'Software Engineer', 98000.00, '2022-08-15', 5),
+(11, 'Dinesh', 'Varma', 'dinesh.varma@novamart.in', 'Data', 'Senior Data Engineer', 135000.00, '2021-11-01', 6),
+(12, 'Harsha', 'Vardhan', 'harsha.vardhan@novamart.in', 'Data', 'Data Engineer', 115000.00, '2022-06-14', 6),
+(13, 'Anjali', 'Menon', 'anjali.menon@novamart.in', 'Data', 'Data Analyst', 115000.00, '2023-01-09', 6),
+(14, 'Pranav', 'Saxena', 'pranav.saxena@novamart.in', 'Sales', 'Account Executive', 88000.00, '2022-09-01', 7),
+(15, 'Ritika', 'Bansal', 'ritika.bansal@novamart.in', 'Sales', 'Account Executive', 88000.00, '2023-03-15', 7);
 
 -- Seed: orders (180 rows across Jan 2023 - Dec 2024)
 INSERT INTO orders (order_id, customer_id, order_date, shipped_date, status, payment_method, sales_rep_id, total_amount) VALUES

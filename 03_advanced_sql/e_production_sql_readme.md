@@ -1,7 +1,7 @@
 # Production SQL — Views, Indexes, Optimization, Transactions, DCL & Modern Postgres
 
 > **Companion SQL Script:** [`e1_production_sql.sql`](./e1_production_sql.sql)
-> **Requires:** [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql)
+> **Requires:** [`setup/01_novamart_full_setup.sql`](../setup/01_novamart_full_setup.sql)
 
 Knowing `SELECT` and Window Functions helps you *write* queries. This module teaches you how **real production databases** stay fast, safe, reusable, and secure.
 
@@ -95,7 +95,7 @@ Completing our 5 SQL command families from Module 1 — follow the **Principle o
 
 ```sql
 CREATE ROLE bi_analyst NOLOGIN;
-GRANT CONNECT ON DATABASE bamazon TO bi_analyst;
+GRANT CONNECT ON DATABASE novamart TO bi_analyst;
 GRANT USAGE ON SCHEMA public TO bi_analyst;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO bi_analyst;
 
@@ -116,10 +116,10 @@ REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM bi_analyst;
   - Range-partition billion-row `orders` tables by `order_date` (`PARTITION BY RANGE (order_date)`) so old partitions drop instantly.
   - Back up any Postgres DB cleanly from the terminal using:
     ```bash
-    pg_dump -U root -Fc bamazon > bamazon_$(date +%F).dump
-    pg_restore -U root -d bamazon_restore bamazon_2025-01-01.dump
+    pg_dump -U root -Fc novamart > novamart_$(date +%F).dump
+    pg_restore -U root -d novamart_restore novamart_2025-01-01.dump
     ```
 
 ---
 
-**Next Up:** [`04_capstone_project/README.md`](../04_capstone_project/README.md) — solve **10 Real-World Business Analytics & Interview Questions** end-to-end on `bamazon`!
+**Next Up:** [`04_capstone_project/README.md`](../04_capstone_project/README.md) — solve **10 Real-World Business Analytics & Interview Questions** end-to-end on `novamart`!

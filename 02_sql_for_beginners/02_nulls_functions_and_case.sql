@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Module 05: NULL Handling, Built-in Functions & Conditional Logic (CASE WHEN)
--- Database: `bamazon` (run setup/01_bamazon_full_setup.sql first!)
+-- Database: `novamart` (run setup/01_novamart_full_setup.sql first!)
 -- =============================================================================
 
 -- =============================================================================
@@ -63,7 +63,7 @@ SELECT
     SPLIT_PART(email, '@', 2)                     AS email_domain,
     SUBSTRING(zip_code FROM 1 FOR 3)              AS zip_prefix,
     REPLACE(COALESCE(phone, 'N/A'), '91-', '+91 ') AS formatted_phone,
-    TRIM('   bamazon   ')                         AS trimmed_text
+    TRIM('   novamart   ')                         AS trimmed_text
 FROM customers
 ORDER BY customer_id
 LIMIT 8;

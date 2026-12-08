@@ -15,7 +15,7 @@ Data enters databases in two main ways:
 2. **Machine / sensor-generated data:** Smartwatches recording heart rate every minute, GPS location pings, IoT temperature sensors, server & network logs.
 
 Every modern industry runs on databases:
-- **E-Commerce (`bamazon`):** Products, inventory counts, customer addresses, orders, payments, reviews.
+- **E-Commerce (`novamart`):** Products, inventory counts, customer addresses, orders, payments, reviews.
 - **Banking:** Account balances, transaction ledgers, loan schedules, fraud checks.
 - **Social Media:** User profiles, follower graphs, posts, comments, direct messages.
 - **Healthcare & Education:** Patient records, prescriptions, student grades, course enrollments.
@@ -36,7 +36,7 @@ Every modern industry runs on databases:
            ▼
   [ PostgreSQL (RDBMS Server) ]
      ├── Database: postgres  (default system DB)
-     └── Database: bamazon   (our e-commerce DB)
+     └── Database: novamart   (our e-commerce DB)
             └── Schema: public  (logical namespace / folder)
                    ├── Table: categories
                    ├── Table: products

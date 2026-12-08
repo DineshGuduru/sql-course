@@ -6,10 +6,10 @@
 -- script connected to the same DB. Run those 2 commands from `postgres` DB:
 --   CREATE DATABASE test_db;
 --   DROP DATABASE IF EXISTS test_db;
---   CREATE DATABASE bamazon;
+--   CREATE DATABASE novamart;
 --
 -- This script runs cleanly end-to-end inside a dedicated practice schema
--- (`beginner_lab`) so it NEVER overwrites your seeded `public` bamazon tables!
+-- (`beginner_lab`) so it NEVER overwrites your seeded `public` novamart tables!
 -- (If you're following P1–P4 on a fresh empty DB, run directly in `public`.)
 -- =============================================================================
 

@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Module 10: SQL Window Functions — Complete Runnable Script (PostgreSQL 16)
 -- Companion guide: 03_advanced_sql/d_window_functions.md
--- Requires: setup/01_bamazon_full_setup.sql loaded in `public`
+-- Requires: setup/01_novamart_full_setup.sql loaded in `public`
 -- =============================================================================
 
 -- =============================================================================

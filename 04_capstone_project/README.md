@@ -1,7 +1,7 @@
-# Module 12 — Capstone Project: `bamazon` E-Commerce Analytics
+# Module 12 — Capstone Project: `novamart` E-Commerce Analytics
 
 > **Solutions File:** [`capstone_solutions.sql`](./capstone_solutions.sql)
-> **Database Required:** [`setup/01_bamazon_full_setup.sql`](../setup/01_bamazon_full_setup.sql)
+> **Database Required:** [`setup/01_novamart_full_setup.sql`](../setup/01_novamart_full_setup.sql)
 
 Put every skill you learned — `JOIN`s, `CASE WHEN`, `GROUP BY`, `HAVING`, Subqueries, CTEs, Recursive CTEs, Window Functions, Anti-Joins, and `JSONB` — together on **10 real-world Data Analyst & Data Engineer stakeholder questions**.
 
@@ -11,7 +11,7 @@ Put every skill you learned — `JOIN`s, `CASE WHEN`, `GROUP BY`, `HAVING`, Subq
 
 ## Business Brief
 
-You just joined **`bamazon`** (an Indian online electronics & lifestyle retailer) as a Data Engineer / Analytics Engineer. Leadership needs 10 SQL queries powering the 2023–2024 executive review dashboard.
+You just joined **`novamart`** (an Indian online electronics & lifestyle retailer) as a Data Engineer / Analytics Engineer. Leadership needs 10 SQL queries powering the 2023–2024 executive review dashboard.
 
 > **Standard Revenue Rule:** Exclude `status = 'Cancelled'` unless a question specifically analyzes cancellations. Compute net line revenue as `ROUND(quantity * unit_price * (1 - discount_pct / 100.0), 2)`.
 
